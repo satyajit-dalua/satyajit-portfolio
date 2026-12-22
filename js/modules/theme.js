@@ -1,15 +1,39 @@
 const STORAGE_KEY = 'satyajit-theme';
+const SVG_NS = 'http://www.w3.org/2000/svg';
 
-const SUN_SVG =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-  '<circle cx="12" cy="12" r="4"/>' +
-  '<path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41"/>' +
-  '</svg>';
+function createThemeSvg(isLight) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.75');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
 
-const MOON_SVG =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-  '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>' +
-  '</svg>';
+  if (isLight) {
+    // Moon icon (currently light -> click to switch to dark)
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z');
+    svg.appendChild(path);
+  } else {
+    // Sun icon (currently dark -> click to switch to light)
+    const circle = document.createElementNS(SVG_NS, 'circle');
+    circle.setAttribute('cx', '12');
+    circle.setAttribute('cy', '12');
+    circle.setAttribute('r', '4');
+    svg.appendChild(circle);
+
+    const rays = document.createElementNS(SVG_NS, 'path');
+    rays.setAttribute(
+      'd',
+      'M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41',
+    );
+    svg.appendChild(rays);
+  }
+
+  return svg;
+}
 
 function setButtonVisual(btn, isLight) {
   if (!btn) return;
@@ -21,12 +45,7 @@ function setButtonVisual(btn, isLight) {
   if (btn.dataset.themeLabel === 'text') {
     btn.textContent = isLight ? 'Dark Mode' : 'Light Mode';
   } else {
-    // Parse static trusted SVG string without raw innerHTML
-    const doc = new DOMParser().parseFromString(isLight ? MOON_SVG : SUN_SVG, 'image/svg+xml');
-    const svg = doc.documentElement;
-    if (svg && svg.nodeName === 'svg') {
-      btn.replaceChildren(document.importNode(svg, true));
-    }
+    btn.replaceChildren(createThemeSvg(isLight));
   }
 }
 
