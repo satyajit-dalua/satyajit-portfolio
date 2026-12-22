@@ -61,7 +61,54 @@
   --dur-base: 260ms;
   --dur-slow: 600ms;
 
+  /* Semantic Surfaces & Overlays (overridden in light mode) */
+  --header-scrolled-bg: rgba(9, 10, 15, 0.78);
+  --footer-bg: rgba(8, 9, 13, 0.85);
+  --hero-vignette-inner: rgba(9, 10, 15, 0.25);
+  --hero-vignette-outer: rgba(9, 10, 15, 0.82);
+  --dots-color: rgba(255, 255, 255, 0.14);
+  --hover-tint: rgba(255, 255, 255, 0.05);
+  --hover-tint-subtle: rgba(255, 255, 255, 0.03);
+  --chip-bg: rgba(255, 255, 255, 0.12);
+  --portrait-bg: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.08), transparent 55%), linear-gradient(160deg, rgba(24, 28, 44, 0.72), rgba(11, 13, 20, 0.92));
+
   --z-header: 40;
   --z-modal: 70;
   --z-top: 35;
+}
+
+/* Light Mode — Crisp Editorial Alabaster (WCAG 2.1 AA+ verified) */
+[data-theme='light'] {
+  color-scheme: light;
+  --bg-canvas: #f7f8fb;
+  --bg-radial-top: #e8edf7;
+  --bg-radial-mid: #eef1f7;
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-glass-hover: rgba(255, 255, 255, 0.96);
+  --bg-surface-solid: #ffffff;
+  --bg-backdrop: rgba(15, 23, 42, 0.45);
+
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --border-bright: rgba(15, 23, 42, 0.34);
+
+  --ink-primary: #0f172a;   /* ~16.7:1 on #f7f8fb */
+  --ink-secondary: #475569; /* ~7.0:1 on #f7f8fb */
+  --ink-muted: #5b6778;     /* ~5.3:1 on #f7f8fb */
+  --ink-on-light: #ffffff;
+
+  --accent-white: #0f172a;
+  --accent-silver: #334155;
+  --status-success: #047857;
+  --status-error: #b91c1c;
+
+  --header-scrolled-bg: rgba(247, 248, 251, 0.86);
+  --footer-bg: rgba(241, 245, 249, 0.9);
+  --hero-vignette-inner: rgba(247, 248, 251, 0.15);
+  --hero-vignette-outer: rgba(247, 248, 251, 0.86);
+  --dots-color: rgba(15, 23, 42, 0.14);
+  --hover-tint: rgba(15, 23, 42, 0.06);
+  --hover-tint-subtle: rgba(15, 23, 42, 0.035);
+  --chip-bg: rgba(15, 23, 42, 0.08);
+  --portrait-bg: radial-gradient(circle at 30% 25%, rgba(15, 23, 42, 0.04), transparent 55%), linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.98));
 }

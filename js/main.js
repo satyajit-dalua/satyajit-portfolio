@@ -7,6 +7,7 @@ import { initProjects } from './modules/projects.js';
 import { initCaseStudyModal } from './modules/case-study-modal.js';
 import { initMotion } from './modules/motion.js';
 import { initHero3D } from './modules/hero-3d.js';
+import { initTheme } from './modules/theme.js';
 
 function hydrateContent() {
   const aboutMount = document.getElementById('about-prose-mount');
@@ -258,6 +259,7 @@ function initContact() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
   hydrateContent();
   initNavigation();
   const lightbox = initCaseStudyModal();

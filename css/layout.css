@@ -75,7 +75,7 @@
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(9, 10, 15, 0.78);
+  background-color: var(--header-scrolled-bg);
   border-bottom-color: var(--border-subtle);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -194,7 +194,7 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(ellipse 56% 52% at 50% 50%, rgba(9, 10, 15, 0.25) 0%, rgba(9, 10, 15, 0.82) 100%);
+  background: radial-gradient(ellipse 56% 52% at 50% 50%, var(--hero-vignette-inner) 0%, var(--hero-vignette-outer) 100%);
 }
 
 .hero__grid {
@@ -330,7 +330,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-image: radial-gradient(var(--dots-color) 1px, transparent 1px);
   background-size: 26px 26px;
   mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 10%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 10%, transparent 100%);
@@ -356,7 +356,7 @@
   border-top: 1px solid var(--border-subtle);
   padding-top: 2.75rem;
   padding-bottom: 2rem;
-  background-color: rgba(8, 9, 13, 0.85);
+  background-color: var(--footer-bg);
 }
 
 .footer-minimal {
