@@ -4,29 +4,163 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>404 — Satyajit Dalua</title>
-    <meta name="theme-color" content="#F4F4F2" />
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <meta name="description" content="Page not found — return to Satyajit Dalua's developer portfolio." />
+    <meta name="theme-color" content="#090A0F" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/tokens.css" />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/layout.css" />
-    <link rel="stylesheet" href="css/components.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/layout.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <style>
+      .err404-main {
+        position: relative;
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: calc(var(--header-height) + 2rem) var(--gutter-x) 3.5rem;
+        overflow: hidden;
+        text-align: center;
+      }
+
+      .err404-glow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse 46% 42% at 50% 44%, rgba(148, 163, 184, 0.16) 0%, rgba(71, 85, 105, 0.06) 45%, transparent 74%),
+          radial-gradient(circle at 50% 50%, rgba(9, 10, 15, 0) 35%, rgba(9, 10, 15, 0.92) 100%);
+      }
+
+      .err404-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 34rem;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .err404-prism {
+        width: clamp(9.5rem, 24vw, 13.5rem);
+        height: auto;
+        margin-bottom: 1.75rem;
+        filter: drop-shadow(0 22px 48px rgba(148, 163, 184, 0.18));
+        animation: err404-float 6s ease-in-out infinite;
+      }
+
+      @keyframes err404-float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-10px) rotate(1.5deg); }
+      }
+
+      .err404-eyebrow {
+        font-size: 0.74rem;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+
+      .err404-title {
+        margin-top: 0.85rem;
+        font-family: var(--font-display);
+        font-size: clamp(2.15rem, 5vw, 3.35rem);
+        font-weight: 600;
+        line-height: 1.06;
+        letter-spacing: -0.03em;
+        color: var(--ink-primary);
+      }
+
+      .err404-desc {
+        margin-top: 0.95rem;
+        font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+        line-height: 1.65;
+        color: var(--ink-secondary);
+        max-width: 28rem;
+      }
+
+      .err404-actions {
+        margin-top: 2.15rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 1.35rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .err404-prism {
+          animation: none;
+        }
+      }
+    </style>
   </head>
   <body>
-    <main class="notfound-wrap">
-      <article class="notfound-card">
-        <p class="section-eyebrow">SYS.ERR // NOT FOUND</p>
-        <h1 class="notfound-code text-gradient">404</h1>
-        <p class="section-desc" style="margin-inline:auto;">
-          The requested page does not exist or has been moved.
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="Satyajit Dalua - Home">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <polygon points="16,3 29,16 16,29 3,16" stroke="#F5F5F7" stroke-width="1.6" />
+            <circle cx="16" cy="16" r="2.8" fill="#F5F5F7" />
+          </svg>
+          <span>Satyajit Dalua</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="err404-main" aria-labelledby="err404-heading">
+      <div class="err404-glow" aria-hidden="true"></div>
+      <div class="err404-inner">
+        <svg class="err404-prism" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="prism-face-top" x1="110" y1="22" x2="110" y2="112" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#64748B" stop-opacity="0.04" />
+            </linearGradient>
+            <linearGradient id="prism-face-bot" x1="110" y1="112" x2="110" y2="198" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#0F172A" stop-opacity="0.04" />
+            </linearGradient>
+            <linearGradient id="prism-stroke" x1="36" y1="22" x2="184" y2="198" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.92" />
+              <stop offset="50%" stop-color="#94A3B8" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#CBD5E1" stop-opacity="0.82" />
+            </linearGradient>
+          </defs>
+          <!-- Outer soft ring -->
+          <circle cx="110" cy="110" r="88" stroke="#94A3B8" stroke-opacity="0.14" stroke-dasharray="3 6" />
+          <!-- Facet fills -->
+          <polygon points="110,22 184,110 110,118" fill="url(#prism-face-top)" />
+          <polygon points="110,22 36,110 110,118" fill="#CBD5E1" fill-opacity="0.07" />
+          <polygon points="110,198 184,110 110,118" fill="url(#prism-face-bot)" />
+          <polygon points="110,198 36,110 110,118" fill="#64748B" fill-opacity="0.08" />
+          <!-- Wireframe edges -->
+          <polygon points="110,22 184,110 110,198 36,110" stroke="url(#prism-stroke)" stroke-width="1.35" stroke-linejoin="round" />
+          <polyline points="36,110 110,118 184,110" stroke="#E2E8F0" stroke-opacity="0.5" stroke-width="1.05" stroke-linejoin="round" />
+          <polyline points="36,110 110,96 184,110" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="0.9" stroke-dasharray="3 4" />
+          <line x1="110" y1="22" x2="110" y2="198" stroke="#E2E8F0" stroke-opacity="0.4" stroke-width="1" />
+          <!-- Inner crystal core -->
+          <polygon points="110,66 142,110 110,154 78,110" stroke="#F8FAFC" stroke-opacity="0.32" stroke-width="0.9" />
+          <circle cx="110" cy="110" r="3.4" fill="#F5F5F7" />
+          <circle cx="110" cy="110" r="9" stroke="#F5F5F7" stroke-opacity="0.22" stroke-width="1" />
+        </svg>
+
+        <p class="err404-eyebrow">Error 404</p>
+        <h1 class="err404-title" id="err404-heading">Lost in the void.</h1>
+        <p class="err404-desc">
+          This page doesn't exist &mdash; let's get you back on track.
         </p>
-        <div style="margin-top:1.75rem;display:flex;justify-content:center;gap:0.65rem;flex-wrap:wrap;">
-          <a class="btn btn--primary" href="index.html">Back to Home</a>
-          <a class="btn btn--secondary" href="projects.html">Project Index</a>
+        <div class="err404-actions">
+          <a class="btn-pill" href="/">Back to Home</a>
+          <a class="link-underline" href="/contact">Contact Me &rarr;</a>
         </div>
-      </article>
+      </div>
     </main>
   </body>
 </html>
