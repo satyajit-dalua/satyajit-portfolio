@@ -1,0 +1,45 @@
+/* ==========================================================================
+   PRINT — Clean A4 Output for Printable Resume Summary Fallback
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .overlay--resume {
+    position: static !important;
+    display: block !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .resume-modal-panel {
+    height: auto !important;
+    max-height: none !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+  }
+
+  .drawer__body {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .resume-sheet {
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+}

@@ -1,0 +1,67 @@
+/* ==========================================================================
+   DESIGN TOKENS — Original Obsidian-Slate Minimalism (Obermann-Inspired)
+   Deep charcoal-obsidian canvas, subtle cool-indigo ambient light, frosted
+   neutral glass, crisp off-white primary actions. WCAG 2.1 AA+ verified.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-canvas: #090a0f;
+  --bg-radial-top: #181d32;
+  --bg-radial-mid: #101321;
+  --bg-glass: rgba(20, 22, 31, 0.56);
+  --bg-glass-hover: rgba(28, 31, 44, 0.72);
+  --bg-surface-solid: #11131b;
+  --bg-backdrop: rgba(6, 7, 11, 0.84);
+
+  /* Hairlines */
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-bright: rgba(255, 255, 255, 0.34);
+
+  /* Typography Ink */
+  --ink-primary: #f5f5f7;   /* ~18.1:1 on #090a0f */
+  --ink-secondary: #a1a6b3; /* ~7.6:1 on #090a0f */
+  --ink-muted: #868c9b;     /* ~5.6:1 on #090a0f */
+  --ink-on-light: #0a0b10;  /* ~18:1 on #f5f5f7 */
+
+  /* Accents (strictly monochrome off-white + whisper slate-silver) */
+  --accent-white: #f5f5f7;
+  --accent-silver: #cbd2e1;
+  --status-success: #6ee7b7;
+  --status-error: #fca5a5;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Fluid Scale */
+  --text-hero: clamp(2.5rem, 5.4vw, 4.35rem);
+  --text-h2: clamp(1.95rem, 3.6vw, 3rem);
+  --text-h3: clamp(1.25rem, 2vw, 1.65rem);
+  --text-body: 0.96875rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.78rem;
+
+  /* Layout */
+  --container-max: 72rem; /* 1152px */
+  --gutter-x: 1.5rem;
+  --header-height: 4rem;
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-base: 260ms;
+  --dur-slow: 600ms;
+
+  --z-header: 40;
+  --z-modal: 70;
+  --z-top: 35;
+}

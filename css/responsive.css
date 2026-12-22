@@ -1,0 +1,102 @@
+@media (min-width: 640px) {
+  :root {
+    --gutter-x: 2rem;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .concepts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-minimal {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .lightbox-panel {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .desktop-nav {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .section {
+    padding-block: 7rem;
+  }
+
+  .hero__grid {
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 3.5rem;
+    text-align: left;
+  }
+
+  .hero__content {
+    margin-inline: 0;
+  }
+
+  .hero__lead {
+    margin-inline: 0;
+  }
+
+  .hero__actions {
+    justify-content: flex-start;
+  }
+
+  .hero__media {
+    justify-content: flex-end;
+  }
+
+  .hero__portrait {
+    width: min(100%, 22.5rem);
+    max-width: 22.5rem;
+    margin-inline: 0;
+  }
+
+  .about-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 4rem;
+  }
+
+  .zigzag-row {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3.5rem;
+  }
+
+  .zigzag-row--reverse .zigzag-media {
+    order: 2;
+  }
+
+  .zigzag-row--reverse .zigzag-copy {
+    order: 1;
+  }
+
+  .edu-row {
+    grid-template-columns: 13rem 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .skills-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .zigzag-list {
+    gap: 6rem;
+  }
+}
