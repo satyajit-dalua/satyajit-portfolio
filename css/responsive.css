@@ -31,7 +31,8 @@
     display: flex;
   }
 
-  .menu-toggle {
+  .menu-toggle,
+  .mobile-actions {
     display: none;
   }
 

@@ -162,6 +162,12 @@
   gap: 0.35rem;
 }
 
+.mobile-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 /* Full-Viewport Centered Hero */
 .hero {
   position: relative;
