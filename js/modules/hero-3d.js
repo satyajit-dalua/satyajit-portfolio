@@ -27,7 +27,8 @@ function supportsWebGL() {
 
 export async function initHero3D() {
   const wrap = document.getElementById('hero-canvas-wrap');
-  if (!wrap || prefersReducedMotion() || !supportsWebGL()) return;
+  if (!wrap || !supportsWebGL()) return;
+  const reducedMotion = prefersReducedMotion();
 
   // Optional Spline swap path
   if (SPLINE_SCENE_URL) {
@@ -96,26 +97,63 @@ export async function initHero3D() {
     topRim.position.set(0, 4.5, -2);
     scene.add(topRim);
 
-    // Original brushed-metal modular prism emblem (nod to Drishti lens + ESP32 precision)
+    // Original brushed-metal modular prism emblem (theme-aware for crisp contrast in both modes)
     const emblem = new THREE.Group();
 
     const brushedMetal = new THREE.MeshStandardMaterial({
-      color: 0x1c202c,
-      metalness: 0.9,
+      color: 0x3b445e,
+      metalness: 0.78,
       roughness: 0.28,
+      transparent: true,
+      opacity: 0.85,
     });
 
     const ringMetal = new THREE.MeshStandardMaterial({
-      color: 0x2b3142,
-      metalness: 0.92,
-      roughness: 0.22,
+      color: 0x64748b,
+      metalness: 0.82,
+      roughness: 0.24,
+      transparent: true,
+      opacity: 0.85,
     });
 
     const edgeMat = new THREE.LineBasicMaterial({
-      color: 0x9ca3af,
+      color: 0xe2e8f0,
       transparent: true,
-      opacity: 0.22,
+      opacity: 0.42,
     });
+
+    const applyThemeMaterials = () => {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      if (isLight) {
+        brushedMetal.color.setHex(0xcbd5e1);
+        brushedMetal.opacity = 0.26;
+        ringMetal.color.setHex(0x94a3b8);
+        ringMetal.opacity = 0.28;
+        edgeMat.color.setHex(0x475569);
+        edgeMat.opacity = 0.22;
+        keyLight.intensity = 1.6;
+        rimLight.intensity = 10;
+        topRim.intensity = 8;
+        canvas.style.opacity = '0.68';
+      } else {
+        brushedMetal.color.setHex(0x3b445e);
+        brushedMetal.opacity = 0.78;
+        ringMetal.color.setHex(0x64748b);
+        ringMetal.opacity = 0.82;
+        edgeMat.color.setHex(0xe2e8f0);
+        edgeMat.opacity = 0.42;
+        keyLight.intensity = 2.4;
+        rimLight.intensity = 22;
+        topRim.intensity = 14;
+        canvas.style.opacity = '0.88';
+      }
+      brushedMetal.needsUpdate = true;
+      ringMetal.needsUpdate = true;
+      edgeMat.needsUpdate = true;
+      if (reducedMotion) {
+        renderer.render(scene, camera);
+      }
+    };
 
     // Core faceted octahedron prism
     const coreGeo = new THREE.OctahedronGeometry(1.35, 0);
@@ -139,9 +177,18 @@ export async function initHero3D() {
     emblem.add(innerRing);
 
     scene.add(emblem);
+    applyThemeMaterials();
+
+    if ('MutationObserver' in window) {
+      const themeObs = new MutationObserver(applyThemeMaterials);
+      themeObs.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme'],
+      });
+    }
 
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-    if (!isMobile) {
+    if (!isMobile && !reducedMotion) {
       window.addEventListener(
         'pointermove',
         (event) => {
@@ -201,9 +248,16 @@ export async function initHero3D() {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
+      if (reducedMotion) renderer.render(scene, camera);
     });
-    document.addEventListener('visibilitychange', start);
-    start();
+    if (reducedMotion) {
+      emblem.rotation.y = 0.45;
+      emblem.rotation.x = 0.14;
+      renderer.render(scene, camera);
+    } else {
+      document.addEventListener('visibilitychange', start);
+      start();
+    }
   } catch {
     canvas.classList.add('hidden');
   }
