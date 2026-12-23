@@ -57,7 +57,7 @@ export const PROFILE = {
 
 export const HIGHLIGHTS = [
   { value: 'BCA · 3rd Sem', label: 'Current Degree Track' },
-  { value: '4 Projects', label: 'App + IoT, Web & API' },
+  { value: '5 Projects', label: 'App + IoT, Python & Web' },
   { value: '9 Skills', label: 'Core Technical Stack' },
 ];
 
@@ -69,7 +69,7 @@ export const SKILL_GROUPS = [
     icon: 'terminal',
     accent: 'cyan',
     skills: [
-      { name: 'Python', projectIds: ['drishti'] },
+      { name: 'Python', projectIds: ['drishti', 'dice-simulator'] },
       { name: 'C', projectIds: ['drishti'] },
       { name: 'C++', projectIds: ['drishti', 'ctcshop', 'skycast', 'currency'] },
       { name: 'PHP', projectIds: [] },
@@ -104,6 +104,7 @@ export const PROJECT_CATEGORIES = [
   'All',
   'App + IoT',
   'Web & Backend',
+  'Python',
 ];
 
 export const PROJECTS = [
@@ -396,6 +397,73 @@ export const PROJECTS = [
         lang: 'C++ Backend (Illustrative Pattern)',
         filename: 'currency_engine.cpp',
         code: `#include <stdexcept>\n#include <unordered_map>\n#include <string>\n\ndouble convertAmount(\n  double amount,\n  const std::string& base,\n  const std::string& target,\n  const std::unordered_map<std::string, double>& ratesUsd\n) {\n  if (amount < 0.0) throw std::invalid_argument("Negative amount");\n  double amountInUsd = amount / ratesUsd.at(base);\n  return amountInUsd * ratesUsd.at(target);\n}`,
+      },
+    },
+  },
+  {
+    id: 'dice-simulator',
+    title: 'Dice Rolling Simulator',
+    tagline: 'Interactive Python dice simulator built during BCA 1st Semester.',
+    shortDescription:
+      'A foundational Python project built in BCA Semester 1 that simulates fair random dice rolls using Python\'s standard library with input validation and replay loops.',
+    category: 'Python',
+    featured: false,
+    status: 'Completed',
+    role: 'Python Developer',
+    tableStack: 'PYTHON',
+    techStack: ['Python', 'Standard Library (random)', 'CLI'],
+    relatedSkills: ['Python'],
+    screenshotPath: null,
+    screenshotAlt: 'Dice Rolling Simulator built with Python during BCA Semester 1',
+    repoUrl: null,
+    liveUrl: null,
+    caseStudy: {
+      problem:
+        'Built in BCA Semester 1 to practice core Python fundamentals — loops, functions, conditionals, randomization, and safe user input handling — in a fun, interactive project.',
+      approach:
+        'Uses Python\'s built-in random module to generate fair outcomes (1 to 6), wrapped in a clean replay loop with clear terminal output and graceful input handling.',
+      architectureSteps: [
+        {
+          label: '1. User Prompt',
+          detail: 'Accepts roll or exit command cleanly via terminal input.',
+        },
+        {
+          label: '2. Random Roll Engine',
+          detail: 'Generates uniform integers between 1 and 6 using Python random.randint().',
+        },
+        {
+          label: '3. Visual Output',
+          detail: 'Prints the rolled face value clearly in the console.',
+        },
+        {
+          label: '4. Replay Loop',
+          detail: 'Lets the user keep rolling or exit cleanly without crashing.',
+        },
+      ],
+      keyFeatures: [
+        'Fair pseudo-random dice rolls from 1 to 6 using Python\'s random module.',
+        'Clean replay loop with simple roll / exit controls.',
+        'Graceful handling of unexpected user input.',
+        'Zero external dependencies — runs on any Python 3 installation.',
+      ],
+      challenges: [
+        'Handling case-insensitive input and invalid commands cleanly inside loops.',
+        'Structuring readable functions as a first-semester Python build.',
+      ],
+      roadmap: [
+        'Support multi-dice rolls (e.g., 2d6) and roll history tracking.',
+        'Add optional ASCII dice-face art in the terminal.',
+      ],
+      debugNotes: [
+        {
+          issue: 'Uppercase or spaced input skipping the roll check',
+          fix: 'Normalized input with .strip().lower() before comparing commands.',
+        },
+      ],
+      codeSnippet: {
+        lang: 'Python (Illustrative Pattern)',
+        filename: 'dice_simulator.py',
+        code: `import random\n\ndef roll_dice(sides: int = 6) -> int:\n    return random.randint(1, sides)\n\nwhile True:\n    choice = input("Press Enter to roll (or 'q' to quit): ").strip().lower()\n    if choice == 'q':\n        break\n    print(f"You rolled: {roll_dice()}")`,
       },
     },
   },
