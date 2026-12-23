@@ -1,4 +1,4 @@
-import { EDUCATION, PROFILE, PROJECTS, SKILL_GROUPS } from './data/portfolio-data.js';
+import { EDUCATION, HIGHLIGHTS, PROFILE, PROJECTS, SKILL_GROUPS } from './data/portfolio-data.js';
 import { clearNode, el, safeUrl } from './core/dom.js';
 import { setState } from './core/state.js';
 import { initNavigation } from './modules/navigation.js';
@@ -13,6 +13,18 @@ function hydrateContent() {
   const aboutMount = document.getElementById('about-prose-mount');
   if (aboutMount) {
     PROFILE.aboutParagraphs.forEach((p) => aboutMount.appendChild(el('p', { text: p })));
+  }
+
+  const highlightsMount = document.getElementById('about-highlights-mount');
+  if (highlightsMount) {
+    HIGHLIGHTS.forEach((h) => {
+      highlightsMount.appendChild(
+        el('div', { className: 'highlight-item' }, [
+          el('dt', { className: 'highlight-item__val', text: h.value }),
+          el('dd', { className: 'highlight-item__label', text: h.label }),
+        ]),
+      );
+    });
   }
 
   const eduMount = document.getElementById('education-mount');
