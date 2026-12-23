@@ -12,7 +12,7 @@ export const PROFILE = {
   role: 'Python & Flutter Developer',
   availability: 'Open to Internships & Junior Developer Roles',
   aboutParagraphs: [
-    'I am a developer currently pursuing my BCA (3rd Semester) with a completed PGDCA qualification. My focus spans Python development, data-oriented libraries, cross-platform Flutter apps, and practical web systems backed by relational databases.',
+    'I am a developer currently pursuing my BCA (3rd Semester) with a completed PGDCA qualification. My focus spans Python development, cross-platform Flutter apps, and practical web systems backed by relational databases.',
     'My flagship build is Drishti—a unified App + IoT assistive project for visually impaired users that pairs the Drishti mobile application (AI object detection and voice accessibility) with the Smart Navigation Stick (ESP32-based obstacle-sensing hardware).',
     'Alongside assistive tech, I build grounded software tools such as an online shopping cart system, a weather forecasting application, and a currency converter—prioritizing clean logic, readable interfaces, and solid fundamentals.',
   ],
@@ -29,7 +29,7 @@ export const PROFILE = {
       accent: 'violet',
       title: 'Strong Core Fundamentals',
       description:
-        'Practical grounding across Python, C, C++, NumPy, Pandas, relational MySQL schemas, and clean client logic.',
+        'Practical grounding across Python, C, C++, relational MySQL schemas, and clean client logic.',
     },
     {
       icon: 'smartphone',
@@ -59,7 +59,7 @@ export const HIGHLIGHTS = [
   { value: 'BCA · 3rd Sem', label: 'Current Degree Track' },
   { value: 'PGDCA', label: 'Diploma Completed' },
   { value: '4 Projects', label: 'App + IoT, Web & API' },
-  { value: '12 Skills', label: 'Core Technical Stack' },
+  { value: '10 Skills', label: 'Core Technical Stack' },
 ];
 
 export const SKILL_GROUPS = [
@@ -73,17 +73,6 @@ export const SKILL_GROUPS = [
       { name: 'Python', projectIds: ['drishti'] },
       { name: 'C', projectIds: ['drishti'] },
       { name: 'C++', projectIds: ['drishti', 'ctcshop', 'skycast', 'currency'] },
-    ],
-  },
-  {
-    id: 'python-libraries',
-    title: 'Python Libraries',
-    subtitle: 'Numerical computation & structured data handling',
-    icon: 'chart',
-    accent: 'violet',
-    skills: [
-      { name: 'NumPy', projectIds: ['drishti'] },
-      { name: 'Pandas', projectIds: ['drishti'] },
     ],
   },
   {
@@ -141,7 +130,7 @@ export const PROJECTS = [
     role: 'App & IoT Developer',
     tableStack: 'FLUTTER / ESP32',
     techStack: ['Flutter', 'Dart', 'ESP32', 'C / C++', 'Python', 'Object Detection', 'Voice Accessibility'],
-    relatedSkills: ['Flutter', 'Dart', 'Python', 'NumPy', 'Pandas', 'C', 'C++'],
+    relatedSkills: ['Flutter', 'Dart', 'Python', 'C', 'C++'],
     screenshotPath: null, // Example: 'assets/images/projects/drishti.webp'
     screenshotAlt: 'Drishti App + IoT assistive system combining mobile object detection and ESP32 Smart Navigation Stick',
     repoUrl: null,
