@@ -415,6 +415,28 @@ export const EDUCATION = [
     ],
   },
   {
+    id: 'hs-12',
+    period: 'Completed',
+    title: 'Higher Secondary (12th) — Science',
+    subtitle: 'Sri Chandrasekhar Higher Secondary School, Bantala',
+    status: 'Completed',
+    tone: 'success',
+    highlights: [
+      'Completed Higher Secondary education in the Science stream at Sri Chandrasekhar Higher Secondary School, Bantala.',
+    ],
+  },
+  {
+    id: 'high-10',
+    period: 'Completed',
+    title: 'Secondary School (10th)',
+    subtitle: 'PTC Nodal High School, Anugola',
+    status: 'Completed',
+    tone: 'success',
+    highlights: [
+      'Completed 10th board education at PTC Nodal High School, Anugola.',
+    ],
+  },
+  {
     id: 'growth',
     period: 'Ongoing Focus',
     title: 'Applied Software & Assistive Systems',
