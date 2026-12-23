@@ -58,7 +58,7 @@ export const PROFILE = {
 export const HIGHLIGHTS = [
   { value: 'BCA · 3rd Sem', label: 'Current Degree Track' },
   { value: '4 Projects', label: 'App + IoT, Web & API' },
-  { value: '10 Skills', label: 'Core Technical Stack' },
+  { value: '9 Skills', label: 'Core Technical Stack' },
 ];
 
 export const SKILL_GROUPS = [
@@ -72,6 +72,7 @@ export const SKILL_GROUPS = [
       { name: 'Python', projectIds: ['drishti'] },
       { name: 'C', projectIds: ['drishti'] },
       { name: 'C++', projectIds: ['drishti', 'ctcshop', 'skycast', 'currency'] },
+      { name: 'PHP', projectIds: [] },
     ],
   },
   {
@@ -95,17 +96,6 @@ export const SKILL_GROUPS = [
       { name: 'HTML', projectIds: ['ctcshop', 'skycast', 'currency'] },
       { name: 'CSS', projectIds: ['ctcshop', 'skycast', 'currency'] },
       { name: 'JavaScript', projectIds: ['ctcshop', 'skycast', 'currency'] },
-    ],
-  },
-  {
-    id: 'backend-database',
-    title: 'Backend & Database',
-    subtitle: 'Server-side workflows & relational modeling',
-    icon: 'database',
-    accent: 'cyan',
-    skills: [
-      { name: 'PHP', projectIds: [] },
-      { name: 'MySQL', projectIds: [] },
     ],
   },
 ];
