@@ -12,7 +12,7 @@ export const PROFILE = {
   role: 'Python & Flutter Developer',
   availability: 'Open to Internships & Junior Developer Roles',
   aboutParagraphs: [
-    'I am a developer currently pursuing my BCA (3rd Semester) with a completed PGDCA qualification. My focus spans Python development, cross-platform Flutter apps, and practical web systems backed by relational databases.',
+    'I am a developer currently pursuing my BCA (3rd Semester) at Creative Techno College. My focus spans Python development, cross-platform Flutter apps, and practical web systems backed by relational databases.',
     'My flagship build is Drishti—a unified App + IoT assistive project for visually impaired users that pairs the Drishti mobile application (AI object detection and voice accessibility) with the Smart Navigation Stick (ESP32-based obstacle-sensing hardware).',
     'Alongside assistive tech, I build grounded software tools such as an online shopping cart system, a weather forecasting application, and a currency converter—prioritizing clean logic, readable interfaces, and solid fundamentals.',
   ],
@@ -57,7 +57,6 @@ export const PROFILE = {
 
 export const HIGHLIGHTS = [
   { value: 'BCA · 3rd Sem', label: 'Current Degree Track' },
-  { value: 'PGDCA', label: 'Diploma Completed' },
   { value: '4 Projects', label: 'App + IoT, Web & API' },
   { value: '10 Skills', label: 'Core Technical Stack' },
 ];
@@ -423,18 +422,6 @@ export const EDUCATION = [
     highlights: [
       'Studying at Creative Techno College with focus on programming, database systems, and web development.',
       'Translating coursework into Drishti — an App + IoT assistive project uniting a mobile app and ESP32 Smart Navigation Stick.',
-    ],
-  },
-  {
-    id: 'pgdca',
-    period: 'Completed',
-    title: 'Post Graduate Diploma in Computer Applications (PGDCA)',
-    subtitle: 'Foundation Credential Completed',
-    status: 'Completed',
-    tone: 'success',
-    highlights: [
-      'Completed structured study across computer applications, database concepts, and practical software workflows.',
-      'Built disciplined habits in structured logic, documentation, and project organization.',
     ],
   },
   {
