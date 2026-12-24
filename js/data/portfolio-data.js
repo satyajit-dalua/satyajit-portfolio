@@ -490,7 +490,7 @@ export const EDUCATION = [
     status: 'Completed',
     tone: 'success',
     highlights: [
-      'Completed Higher Secondary education in the Science stream at Sri Chandrasekhar Higher Secondary School, Bantala.',
+      'Completed Higher Secondary education in the Science stream, building strong analytical and problem-solving foundations.',
     ],
   },
   {
@@ -501,7 +501,7 @@ export const EDUCATION = [
     status: 'Completed',
     tone: 'success',
     highlights: [
-      'Completed 10th board education at PTC Nodal High School, Anugola.',
+      'Completed 10th board education with strong fundamentals in mathematics, science, and logical reasoning.',
     ],
   },
   {

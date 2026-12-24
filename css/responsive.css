@@ -99,6 +99,10 @@
     flex-direction: row;
     text-align: left;
   }
+
+  .concepts-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 1100px) {

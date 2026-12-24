@@ -8,6 +8,7 @@ function buildMinimalVisual(project) {
     ctcshop: 'Storefront · Cart · C++ Backend',
     skycast: 'Forecast · JSON · C++ Backend',
     currency: 'Exchange · Swap · C++ Backend',
+    'dice-simulator': 'Random · Loops · Python CLI',
   };
 
   return el('div', { className: `project-media-inner pm-bg--${project.id}` }, [
