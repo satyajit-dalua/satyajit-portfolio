@@ -40,7 +40,7 @@ function setButtonVisual(btn, isLight) {
   const label = isLight ? 'Switch to dark mode' : 'Switch to light mode';
   btn.setAttribute('aria-label', label);
   btn.setAttribute('title', label);
-  btn.setAttribute('aria-pressed', String(isLight));
+  btn.removeAttribute('aria-pressed');
 
   if (btn.dataset.themeLabel === 'text') {
     btn.textContent = isLight ? 'Dark Mode' : 'Light Mode';
