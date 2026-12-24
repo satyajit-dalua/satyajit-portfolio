@@ -57,7 +57,7 @@ export const PROFILE = {
 
 export const HIGHLIGHTS = [
   { value: 'BCA · 3rd Sem', label: 'Current Degree Track' },
-  { value: '5 Projects', label: 'App + IoT, Python & Web' },
+  { value: '5 Projects', label: 'IoT · Python · Web' },
   { value: '9 Skills', label: 'Core Technical Stack' },
 ];
 

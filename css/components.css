@@ -120,25 +120,12 @@
   box-shadow: 0 24px 54px -22px rgba(0, 0, 0, 0.85);
 }
 
-.portrait-frame--photo::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  box-shadow: inset 0 0 36px rgba(9, 10, 15, 0.28);
-  transition: box-shadow 260ms ease;
-}
-
-[data-theme='light'] .portrait-frame--photo::after {
-  box-shadow: inset 0 0 20px rgba(15, 23, 42, 0.06);
-}
-
 .portrait-frame__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  filter: brightness(0.89) contrast(1.05) saturate(0.92);
+  filter: brightness(0.95) contrast(1.03) saturate(0.96);
   transition: transform 500ms var(--ease-out), filter 400ms var(--ease-out);
 }
 
@@ -148,7 +135,7 @@
 
 .portrait-frame--photo:hover .portrait-frame__img {
   transform: scale(1.025);
-  filter: brightness(0.95) contrast(1.05) saturate(0.98);
+  filter: brightness(0.98) contrast(1.04) saturate(1);
 }
 
 .portrait-frame__overlay-caption {
