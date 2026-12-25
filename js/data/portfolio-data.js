@@ -9,7 +9,7 @@
 export const PROFILE = {
   name: 'Satyajit Dalua',
   monogram: 'SD',
-  role: 'Python & Flutter Developer',
+  role: 'Software Developer',
   availability: 'Open to Internships & Junior Developer Roles',
   aboutParagraphs: [
     'I am a developer currently pursuing my BCA (3rd Semester) at Creative Techno College. My focus spans Python development, cross-platform Flutter apps, and practical web systems backed by relational databases.',

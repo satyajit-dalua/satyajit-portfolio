@@ -61,10 +61,10 @@ Push to GitHub (steps above) → import repo on [vercel.com](https://vercel.com)
 ## 4. Ready-to-Paste Profile Copy
 
 **LinkedIn Headline:**
-> Python & Flutter Developer | BCA 3rd Sem | Building Assistive Tech (Drishti & ESP32)
+> Software Developer | BCA 3rd Sem | Building Assistive Tech (Drishti & ESP32)
 
 **GitHub Bio:**
-> Python & Flutter Developer · BCA 3rd Sem · Building Drishti, Smart Navigation Stick (ESP32), & full-stack web apps.
+> Software Developer · BCA 3rd Sem · Building Drishti, Smart Navigation Stick (ESP32), & full-stack web apps.
 
 **Resume Header Line:**
-> Satyajit Dalua · Python & Flutter Developer · `<your-live-portfolio-url>` · `<github-url>` · `<linkedin-url>`
+> Satyajit Dalua · Software Developer · `<your-live-portfolio-url>` · `<github-url>` · `<linkedin-url>`

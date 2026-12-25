@@ -85,7 +85,7 @@ export function mountSharedOverlays() {
           ),
           el('p', {
             className: 'footer-meta__sub',
-            text: 'Python & Flutter Developer',
+            text: 'Software Developer',
             attrs: { style: 'text-align:center;' },
           }),
         ]),
