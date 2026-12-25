@@ -65,26 +65,125 @@ function hydrateContent() {
         }),
       );
     } else {
+      const cvProjects = [
+        {
+          title: 'Drishti — Unified App + IoT Assistive System',
+          status: 'In Progress',
+          stack: 'Flutter, Dart, ESP32, C/C++, Python, Object Detection, Voice Accessibility',
+          bullets: [
+            'Engineered an integrated assistive system for visually impaired users pairing the Drishti mobile app with an ESP32 Smart Navigation Stick for real-time obstacle sensing.',
+            'Developed the embedded C/C++ sensing loop with a 3-sample median ultrasonic filter on the ESP32 to suppress noisy distance spikes and prevent false alerts.',
+            'Integrated mobile camera AI object detection with confidence filtering to identify everyday objects and guide users beyond ground-level cane contact.',
+            'Designed cooldown-based label tracking in the voice accessibility layer so spoken alerts stay concise and non-repetitive.',
+          ],
+        },
+        {
+          title: 'CTCShop — Online Shopping Cart System',
+          status: '',
+          stack: 'HTML, CSS, JavaScript, C++',
+          bullets: [
+            'Built a responsive storefront backed by C++ logic managing catalog items, cart quantities, and checkout summaries.',
+            'Enforced backend price recalculation and integer-bound validation in C++ to prevent out-of-sync totals and invalid or zero quantity submissions.',
+          ],
+        },
+        {
+          title: 'SkyCast — Weather Forecasting System',
+          status: '',
+          stack: 'HTML, CSS, JavaScript, C++, Weather API',
+          bullets: [
+            'Architected a lightweight weather forecasting web app with a C++ backend handling input sanitization, request validation, and structured JSON responses.',
+            'Normalized raw weather data into temperature, humidity, and condition fields with reserved CSS heights and explicit loading and error states.',
+          ],
+        },
+        {
+          title: 'Currency Converter — Web Utility Application',
+          status: '',
+          stack: 'HTML, CSS, JavaScript, C++',
+          bullets: [
+            'Created a currency converter supporting one-tap pair swaps, base-currency normalization, and locale-aware rounding (such as 0 decimals for JPY and 2 for USD/INR).',
+            'Validated finite non-negative inputs across both JavaScript and C++ layers to eliminate calculation errors.',
+          ],
+        },
+      ];
+
+      const cvEducation = [
+        { title: 'Bachelor of Computer Applications (BCA) — 3rd Semester (Pursuing)', school: 'Creative Techno College', year: '2025 – 2029' },
+        { title: 'Higher Secondary (12th), Science', school: 'Sri Chandrasekhar Higher Secondary School, Bantala', year: '2024' },
+        { title: 'Secondary School (10th)', school: 'PTC Nodal High School, Anugola', year: '2022' },
+      ];
+
+      const cvSkills = [
+        { label: 'Programming Languages', value: 'Python, C, C++, Dart' },
+        { label: 'App & IoT Development', value: 'Flutter, ESP32, Object Detection, Voice Accessibility' },
+        { label: 'Web Technologies', value: 'HTML, CSS, JavaScript, PHP' },
+        { label: 'Tools', value: 'Git, GitHub, VS Code, Android Studio' },
+      ];
+
       inlineResume.appendChild(
-        el('div', { className: 'resume-sheet' }, [
-          el('h3', { text: PROFILE.name }),
-          el('p', { text: `${PROFILE.role} · ${PROFILE.location}` }),
-          el('p', {
-            text: `${PROFILE.email} · github.com/satyajit-dalua · linkedin.com/in/satyajit-dalua`,
-            attrs: { style: 'margin-top:0.2rem;font-size:0.8rem;color:#4b5563;' },
-          }),
-          el('h4', { text: 'Education' }),
-          el('ul', {}, EDUCATION.filter((e) => e.status !== 'Next Focus').map((e) =>
-            el('li', { text: `${e.title} — ${e.subtitle} (${e.period})` }),
-          )),
-          el('h4', { text: 'Technical Skills' }),
-          el('ul', {}, SKILL_GROUPS.map((g) =>
-            el('li', { text: `${g.title}: ${g.skills.map((s) => s.name).join(', ')}` }),
-          )),
-          el('h4', { text: 'Projects' }),
-          el('ul', {}, PROJECTS.map((p) =>
-            el('li', { text: `${p.title} (${p.category}): ${p.shortDescription}` }),
-          )),
+        el('article', { className: 'resume-sheet cv-doc' }, [
+          el('header', { className: 'cv-header' }, [
+            el('h2', { className: 'cv-name', text: PROFILE.name.toUpperCase() }),
+            el('p', { className: 'cv-roles', text: 'Software Developer  |  Python Developer  |  Flutter Developer' }),
+            el('p', { className: 'cv-contact' }, [
+              PROFILE.location,
+              '  |  ',
+              el('a', { text: PROFILE.email, attrs: { href: `mailto:${PROFILE.email}` } }),
+            ]),
+            el('p', { className: 'cv-contact cv-contact--links' }, [
+              el('a', { text: 'github.com/satyajit-dalua', attrs: { href: PROFILE.githubUrl, target: '_blank', rel: 'noopener noreferrer' } }),
+              '  |  ',
+              el('a', { text: 'linkedin.com/in/satyajit-dalua', attrs: { href: PROFILE.linkedinUrl, target: '_blank', rel: 'noopener noreferrer' } }),
+              '  |  ',
+              el('a', { text: 'satyajit-portfolio-ten.vercel.app', attrs: { href: 'https://satyajit-portfolio-ten.vercel.app/', target: '_blank', rel: 'noopener noreferrer' } }),
+            ]),
+          ]),
+
+          el('div', { className: 'cv-accent-rule', attrs: { 'aria-hidden': 'true' } }),
+
+          el('section', { className: 'cv-section' }, [
+            el('h3', { className: 'cv-heading', text: 'PROFESSIONAL SUMMARY' }),
+            el('p', {
+              className: 'cv-summary',
+              text: 'BCA 3rd-semester student at Creative Techno College focused on Python, Flutter, and Web + C++ software development. Creator of Drishti, a unified App + IoT assistive system. Seeking a Software Developer, Python, or Flutter internship.',
+            }),
+          ]),
+
+          el('section', { className: 'cv-section' }, [
+            el('h3', { className: 'cv-heading', text: 'SKILLS' }),
+            el('div', { className: 'cv-skills' }, cvSkills.map((s) =>
+              el('p', { className: 'cv-skill-row' }, [
+                el('strong', { text: `${s.label}: ` }),
+                s.value,
+              ]),
+            )),
+          ]),
+
+          el('section', { className: 'cv-section' }, [
+            el('h3', { className: 'cv-heading', text: 'PROJECTS' }),
+            el('div', { className: 'cv-projects' }, cvProjects.map((p) =>
+              el('div', { className: 'cv-entry' }, [
+                el('div', { className: 'cv-entry__top' }, [
+                  el('strong', { className: 'cv-entry__title', text: p.title }),
+                  p.status ? el('span', { className: 'cv-entry__meta', text: p.status }) : null,
+                ].filter(Boolean)),
+                el('p', { className: 'cv-entry__stack', text: p.stack }),
+                el('ul', { className: 'cv-bullets' }, p.bullets.map((b) => el('li', { text: b }))),
+              ]),
+            )),
+          ]),
+
+          el('section', { className: 'cv-section' }, [
+            el('h3', { className: 'cv-heading', text: 'EDUCATION' }),
+            el('div', { className: 'cv-education' }, cvEducation.map((ed) =>
+              el('div', { className: 'cv-edu-row' }, [
+                el('div', { className: 'cv-entry__top' }, [
+                  el('strong', { className: 'cv-entry__title', text: ed.title }),
+                  el('span', { className: 'cv-entry__year', text: ed.year }),
+                ]),
+                el('p', { className: 'cv-edu-school', text: ed.school }),
+              ]),
+            )),
+          ]),
         ]),
       );
     }

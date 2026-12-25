@@ -5,7 +5,7 @@
 @media print {
   @page {
     size: A4;
-    margin: 14mm;
+    margin: 10mm 12mm;
   }
 
   body {
@@ -17,29 +17,29 @@
     display: none !important;
   }
 
-  .overlay--resume {
-    position: static !important;
-    display: block !important;
+  .section,
+  .container {
     padding: 0 !important;
-    background: #ffffff !important;
-  }
-
-  .resume-modal-panel {
-    height: auto !important;
-    max-height: none !important;
+    margin: 0 !important;
     max-width: 100% !important;
-    box-shadow: none !important;
-    border: none !important;
-    background: #ffffff !important;
-  }
-
-  .drawer__body {
-    overflow: visible !important;
-    padding: 0 !important;
   }
 
   .resume-sheet {
     padding: 0 !important;
+    border: none !important;
     border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .cv-accent-rule {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cv-name,
+  .cv-heading,
+  .cv-entry__meta {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }
