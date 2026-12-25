@@ -182,7 +182,7 @@
 
 .hero__studio-bg {
   position: absolute;
-  inset: -28px;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
   --dot-x: 0px;
@@ -190,26 +190,21 @@
   --spot-x: 70%;
   --spot-y: 48%;
   background-image:
-    radial-gradient(ellipse 38% 42% at var(--spot-x) var(--spot-y), rgba(148, 163, 184, 0.16) 0%, transparent 70%),
-    radial-gradient(rgba(255, 255, 255, 0.11) 1.05px, transparent 1.05px);
+    radial-gradient(ellipse 36% 42% at var(--spot-x) var(--spot-y), rgba(148, 163, 184, 0.2) 0%, transparent 68%),
+    radial-gradient(rgba(255, 255, 255, 0.16) 1.2px, transparent 1.2px);
   background-size: 100% 100%, 28px 28px;
-  transform: translate3d(var(--dot-x), var(--dot-y), 0);
-  will-change: transform;
-  -webkit-mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, #000 35%, transparent 100%);
-  mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, #000 35%, transparent 100%);
+  background-position: 0 0, var(--dot-x) var(--dot-y);
+  will-change: background-position;
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 50%, #000 38%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 82% at 50% 50%, #000 38%, transparent 100%);
 }
 
 [data-theme='light'] .hero__studio-bg {
   background-image:
-    radial-gradient(ellipse 36% 42% at var(--spot-x) var(--spot-y), rgba(15, 23, 42, 0.075) 0%, transparent 70%),
-    radial-gradient(rgba(15, 23, 42, 0.13) 1.05px, transparent 1.05px);
+    radial-gradient(ellipse 34% 40% at var(--spot-x) var(--spot-y), rgba(15, 23, 42, 0.095) 0%, transparent 68%),
+    radial-gradient(rgba(15, 23, 42, 0.18) 1.2px, transparent 1.2px);
   background-size: 100% 100%, 28px 28px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__studio-bg {
-    transform: none !important;
-  }
+  background-position: 0 0, var(--dot-x) var(--dot-y);
 }
 
 .hero__vignette {

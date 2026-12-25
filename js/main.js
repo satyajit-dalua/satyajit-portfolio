@@ -373,8 +373,6 @@ function initHeroDotParallax() {
   const hero = document.getElementById('home');
   const bg = hero?.querySelector('.hero__studio-bg');
   if (!hero || !bg) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (window.matchMedia('(pointer: coarse)').matches) return;
 
   let tx = 0;
   let ty = 0;
@@ -385,31 +383,30 @@ function initHeroDotParallax() {
   let rafId = null;
 
   const animate = () => {
-    cx += (tx - cx) * 0.08;
-    cy += (ty - cy) * 0.08;
-    bg.style.setProperty('--dot-x', `${cx.toFixed(2)}px`);
-    bg.style.setProperty('--dot-y', `${cy.toFixed(2)}px`);
+    cx += (tx - cx) * 0.12;
+    cy += (ty - cy) * 0.12;
+    bg.style.setProperty('--dot-x', `${cx.toFixed(1)}px`);
+    bg.style.setProperty('--dot-y', `${cy.toFixed(1)}px`);
     bg.style.setProperty('--spot-x', `${sx.toFixed(1)}%`);
     bg.style.setProperty('--spot-y', `${sy.toFixed(1)}%`);
-    if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) {
+    if (Math.abs(tx - cx) > 0.08 || Math.abs(ty - cy) > 0.08) {
       rafId = window.requestAnimationFrame(animate);
     } else {
       rafId = null;
     }
   };
 
-  hero.addEventListener('pointermove', (e) => {
-    const rect = hero.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width;
-    const ny = (e.clientY - rect.top) / rect.height;
-    tx = (nx - 0.5) * -22;
-    ty = (ny - 0.5) * -22;
+  window.addEventListener('pointermove', (e) => {
+    const nx = e.clientX / Math.max(1, window.innerWidth);
+    const ny = e.clientY / Math.max(1, window.innerHeight);
+    tx = (nx - 0.5) * -52;
+    ty = (ny - 0.5) * -52;
     sx = nx * 100;
     sy = ny * 100;
     if (rafId === null) rafId = window.requestAnimationFrame(animate);
   }, { passive: true });
 
-  hero.addEventListener('pointerleave', () => {
+  document.addEventListener('mouseleave', () => {
     tx = 0;
     ty = 0;
     sx = 70;
