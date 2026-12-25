@@ -8,6 +8,7 @@ import { initCaseStudyModal } from './modules/case-study-modal.js';
 import { initMotion } from './modules/motion.js';
 import { initHero3D } from './modules/hero-3d.js';
 import { initTheme } from './modules/theme.js';
+import { initCommandPalette } from './modules/command-palette.js';
 
 function hydrateContent() {
   const aboutMount = document.getElementById('about-prose-mount');
@@ -419,8 +420,32 @@ function initGlobalDotParallax() {
   });
 }
 
+function initScrollProgress() {
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress no-print';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+
+  let ticking = false;
+  const update = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+    bar.style.transform = `scaleX(${progress.toFixed(4)})`;
+    ticking = false;
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+  update();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  initTheme();
+  const theme = initTheme();
   hydrateContent();
   initNavigation();
   const lightbox = initCaseStudyModal();
@@ -429,6 +454,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initContact();
   initMotion();
   initGlobalDotParallax();
+  initScrollProgress();
+  initCommandPalette((project) => lightbox.openById(project.id), theme.toggleTheme);
 
   if (document.getElementById('hero-canvas-wrap')) {
     if ('requestIdleCallback' in window) {

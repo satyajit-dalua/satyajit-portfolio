@@ -3,8 +3,53 @@ import { clearNode, el } from '../core/dom.js';
 import { createIcon } from '../core/icons.js';
 import { createDialogController } from '../core/focus-trap.js';
 
+function ensurePaletteDom() {
+  let overlay = document.getElementById('cmdk-modal');
+  if (overlay) return overlay;
+
+  overlay = el(
+    'div',
+    {
+      className: 'overlay hidden no-print',
+      attrs: { id: 'cmdk-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Quick navigation' },
+    },
+    [
+      el('div', { className: 'overlay__backdrop', dataset: { closeCmdk: 'true' } }),
+      el('div', { className: 'cmdk-panel', attrs: { tabindex: '-1' } }, [
+        el('div', { className: 'cmdk-head' }, [
+          createIcon('search'),
+          el('input', {
+            className: 'cmdk-input',
+            attrs: {
+              id: 'cmdk-input',
+              type: 'text',
+              placeholder: 'Jump to page, project, or action...',
+              autocomplete: 'off',
+              spellcheck: 'false',
+              'aria-label': 'Search commands',
+            },
+          }),
+          el('button', {
+            className: 'cmdk-kbd',
+            text: 'ESC',
+            attrs: { type: 'button', id: 'cmdk-close', 'aria-label': 'Close command palette' },
+          }),
+        ]),
+        el('ul', { className: 'cmdk-list', attrs: { id: 'cmdk-list', role: 'listbox' } }),
+        el('div', { className: 'cmdk-foot' }, [
+          el('span', { text: '↑↓ Navigate · Enter Open · Esc Close' }),
+          el('span', { text: 'Ctrl / ⌘ + K' }),
+        ]),
+      ]),
+    ],
+  );
+
+  document.body.appendChild(overlay);
+  return overlay;
+}
+
 export function initCommandPalette(onOpenProject, onToggleTheme) {
-  const overlay = document.getElementById('cmdk-modal');
+  const overlay = ensurePaletteDom();
   const trigger = document.getElementById('cmdk-trigger');
   const closeBtn = document.getElementById('cmdk-close');
   const input = document.getElementById('cmdk-input');
@@ -20,53 +65,49 @@ export function initCommandPalette(onOpenProject, onToggleTheme) {
   }
 
   const commands = [
-    // Pages
     { label: 'Home', group: 'Page', icon: 'compass', run: () => navigateTo('index.html') },
     { label: 'About', group: 'Page', icon: 'eye', run: () => navigateTo('about.html') },
     { label: 'Skills', group: 'Page', icon: 'terminal', run: () => navigateTo('skills.html') },
     { label: 'Projects', group: 'Page', icon: 'layers', run: () => navigateTo('projects.html') },
-    { label: 'Assistive Tech Ecosystem', group: 'Story', icon: 'zap', run: () => navigateTo('projects.html#ecosystem') },
-    { label: 'Live Currency Converter Demo', group: 'Demo', icon: 'swap', run: () => navigateTo('projects.html#live-demo') },
     { label: 'Education', group: 'Page', icon: 'graduation', run: () => navigateTo('education.html') },
+    { label: 'Resume', group: 'Page', icon: 'fileText', run: () => navigateTo('resume.html') },
     { label: 'Contact', group: 'Page', icon: 'mail', run: () => navigateTo('contact.html') },
-    // Resume & Theme
-    {
-      label: 'View / Download Resume',
-      group: 'Action',
-      icon: 'fileText',
-      run: () => {
-        const resumeBtn = document.querySelector('[data-open-resume]');
-        resumeBtn?.click();
-      },
-    },
     ...(typeof onToggleTheme === 'function'
       ? [
           {
-            label: 'Toggle Dark / Light Theme',
+            label: 'Toggle Light / Dark Mode',
             group: 'Theme',
             icon: 'sun',
-            keywords: 'dark light mode appearance color',
+            keywords: 'theme light dark mode appearance color',
             run: () => onToggleTheme(),
           },
         ]
       : []),
-    ...(PROFILE.email
-      ? [
-          {
-            label: `Copy Email (${PROFILE.email})`,
-            group: 'Action',
-            icon: 'copy',
-            run: async () => {
-              try {
-                await navigator.clipboard.writeText(PROFILE.email);
-              } catch {
-                // Silent fallback if denied
-              }
-            },
-          },
-        ]
-      : []),
-    // Projects (open modal directly on projects page, or deep-link cross-page)
+    {
+      label: `Copy Email (${PROFILE.email})`,
+      group: 'Action',
+      icon: 'copy',
+      keywords: 'mail email contact copy',
+      run: async () => {
+        try {
+          await navigator.clipboard.writeText(PROFILE.email);
+        } catch {
+          // Silent fallback if denied
+        }
+      },
+    },
+    {
+      label: 'Open GitHub Profile',
+      group: 'Social',
+      icon: 'github',
+      run: () => window.open(PROFILE.githubUrl, '_blank', 'noopener,noreferrer'),
+    },
+    {
+      label: 'Open LinkedIn Profile',
+      group: 'Social',
+      icon: 'linkedin',
+      run: () => window.open(PROFILE.linkedinUrl, '_blank', 'noopener,noreferrer'),
+    },
     ...PROJECTS.map((project) => ({
       label: `${project.title} — Case Study`,
       group: 'Project',
@@ -80,7 +121,6 @@ export function initCommandPalette(onOpenProject, onToggleTheme) {
         }
       },
     })),
-    // Skills (cross-page highlight via ?skill=)
     ...SKILL_GROUPS.flatMap((group) =>
       group.skills.map((skill) => ({
         label: `Projects using ${skill.name}`,
@@ -96,11 +136,8 @@ export function initCommandPalette(onOpenProject, onToggleTheme) {
 
   function renderList() {
     clearNode(list);
-
     if (filtered.length === 0) {
-      list.appendChild(
-        el('li', { className: 'cmdk-empty', text: 'No matching pages, projects, or skills.' }),
-      );
+      list.appendChild(el('li', { className: 'cmdk-empty', text: 'No matching pages, projects, or skills.' }));
       return;
     }
 
@@ -127,17 +164,15 @@ export function initCommandPalette(onOpenProject, onToggleTheme) {
       list.appendChild(el('li', {}, [btn]));
     });
 
-    const activeItem = list.querySelector('.cmdk-item.is-selected');
-    activeItem?.scrollIntoView({ block: 'nearest' });
+    list.querySelector('.cmdk-item.is-selected')?.scrollIntoView({ block: 'nearest' });
   }
 
   function applyFilter() {
     const query = input.value.trim().toLowerCase();
     filtered = query
-      ? commands.filter((cmd) => {
-          const haystack = `${cmd.label} ${cmd.group} ${cmd.keywords || ''}`.toLowerCase();
-          return haystack.includes(query);
-        })
+      ? commands.filter((cmd) =>
+          `${cmd.label} ${cmd.group} ${cmd.keywords || ''}`.toLowerCase().includes(query),
+        )
       : [...commands];
     selectedIndex = 0;
     renderList();
@@ -171,7 +206,6 @@ export function initCommandPalette(onOpenProject, onToggleTheme) {
   trigger?.addEventListener('click', openPalette);
   closeBtn?.addEventListener('click', () => dialog.close());
   overlay.querySelector('[data-close-cmdk]')?.addEventListener('click', () => dialog.close());
-
   input.addEventListener('input', applyFilter);
 
   input.addEventListener('keydown', (event) => {
