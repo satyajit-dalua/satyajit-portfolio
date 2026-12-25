@@ -369,17 +369,21 @@ function initContact() {
   });
 }
 
-function initHeroDotParallax() {
-  const hero = document.getElementById('home');
-  const bg = hero?.querySelector('.hero__studio-bg');
-  if (!hero || !bg) return;
+function initGlobalDotParallax() {
+  let bg = document.querySelector('.global-dot-bg');
+  if (!bg) {
+    bg = document.createElement('div');
+    bg.className = 'global-dot-bg no-print';
+    bg.setAttribute('aria-hidden', 'true');
+    document.body.prepend(bg);
+  }
 
   let tx = 0;
   let ty = 0;
   let cx = 0;
   let cy = 0;
-  let sx = 70;
-  let sy = 48;
+  let sx = 68;
+  let sy = 42;
   let rafId = null;
 
   const animate = () => {
@@ -409,8 +413,8 @@ function initHeroDotParallax() {
   document.addEventListener('mouseleave', () => {
     tx = 0;
     ty = 0;
-    sx = 70;
-    sy = 48;
+    sx = 68;
+    sy = 42;
     if (rafId === null) rafId = window.requestAnimationFrame(animate);
   });
 }
@@ -424,7 +428,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjects((id) => lightbox.openById(id));
   initContact();
   initMotion();
-  initHeroDotParallax();
+  initGlobalDotParallax();
 
   if (document.getElementById('hero-canvas-wrap')) {
     if ('requestIdleCallback' in window) {

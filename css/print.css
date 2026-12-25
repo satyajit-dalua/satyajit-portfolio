@@ -19,7 +19,8 @@
     font-size: 13px !important;
   }
 
-  .no-print {
+  .no-print,
+  .global-dot-bg {
     display: none !important;
   }
 
