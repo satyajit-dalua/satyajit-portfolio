@@ -125,27 +125,27 @@ export async function initHero3D() {
     const applyThemeMaterials = () => {
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       if (isLight) {
-        brushedMetal.color.setHex(0xcbd5e1);
-        brushedMetal.opacity = 0.26;
-        ringMetal.color.setHex(0x94a3b8);
-        ringMetal.opacity = 0.28;
-        edgeMat.color.setHex(0x475569);
-        edgeMat.opacity = 0.22;
-        keyLight.intensity = 1.6;
-        rimLight.intensity = 10;
-        topRim.intensity = 8;
-        canvas.style.opacity = '0.68';
+        brushedMetal.color.setHex(0x94a3b8);
+        brushedMetal.opacity = 0.34;
+        ringMetal.color.setHex(0x475569);
+        ringMetal.opacity = 0.56;
+        edgeMat.color.setHex(0x334155);
+        edgeMat.opacity = 0.48;
+        keyLight.intensity = 2.0;
+        rimLight.intensity = 16;
+        topRim.intensity = 12;
+        canvas.style.opacity = '0.88';
       } else {
         brushedMetal.color.setHex(0x3b445e);
-        brushedMetal.opacity = 0.78;
+        brushedMetal.opacity = 0.82;
         ringMetal.color.setHex(0x64748b);
-        ringMetal.opacity = 0.82;
+        ringMetal.opacity = 0.86;
         edgeMat.color.setHex(0xe2e8f0);
-        edgeMat.opacity = 0.42;
-        keyLight.intensity = 2.4;
-        rimLight.intensity = 22;
-        topRim.intensity = 14;
-        canvas.style.opacity = '0.88';
+        edgeMat.opacity = 0.48;
+        keyLight.intensity = 2.5;
+        rimLight.intensity = 24;
+        topRim.intensity = 16;
+        canvas.style.opacity = '0.92';
       }
       brushedMetal.needsUpdate = true;
       ringMetal.needsUpdate = true;
@@ -176,7 +176,14 @@ export async function initHero3D() {
     innerRing.rotation.y = Math.PI * 0.32;
     emblem.add(innerRing);
 
+    const positionEmblem = () => {
+      const desktop = window.innerWidth >= 900;
+      emblem.position.x = desktop ? 2.05 : 0;
+      emblem.position.y = desktop ? 0 : 0.15;
+    };
+
     scene.add(emblem);
+    positionEmblem();
     applyThemeMaterials();
 
     if ('MutationObserver' in window) {
@@ -248,6 +255,7 @@ export async function initHero3D() {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
+      positionEmblem();
       if (reducedMotion) renderer.render(scene, camera);
     });
     if (reducedMotion) {
