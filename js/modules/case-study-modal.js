@@ -139,7 +139,6 @@ export function initCaseStudyModal() {
     if (activeTab === 'github') {
       const repoHref = safeUrl(project.repoUrl);
       const liveHref = safeUrl(project.liveUrl);
-      const profileHref = safeUrl(PROFILE.githubUrl);
 
       if (repoHref) {
         bodyEl.appendChild(
@@ -148,19 +147,9 @@ export function initCaseStudyModal() {
             text: `Explore the full source code, documentation, and commit history for ${project.title} on GitHub.`,
           }),
         );
-      } else {
-        bodyEl.appendChild(
-          el('p', {
-            className: 'lightbox-desc',
-            text: `Direct repository link for ${project.title} will be added here soon. In the meantime, browse my public repositories on GitHub.`,
-          }),
-        );
-      }
-
-      const actions = el('div', {
-        attrs: { style: 'margin-top:1.35rem;display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;' },
-      });
-      if (repoHref) {
+        const actions = el('div', {
+          attrs: { style: 'margin-top:1.35rem;display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;' },
+        });
         actions.appendChild(
           el('a', {
             className: 'btn-pill',
@@ -168,25 +157,24 @@ export function initCaseStudyModal() {
             attrs: { href: repoHref, target: '_blank', rel: 'noopener noreferrer' },
           }),
         );
-      } else if (profileHref) {
-        actions.appendChild(
-          el('a', {
-            className: 'btn-pill',
-            text: 'Visit GitHub Profile ↗',
-            attrs: { href: profileHref, target: '_blank', rel: 'noopener noreferrer' },
+        if (liveHref) {
+          actions.appendChild(
+            el('a', {
+              className: 'btn-pill btn-pill--ghost',
+              text: 'Live Demo ↗',
+              attrs: { href: liveHref, target: '_blank', rel: 'noopener noreferrer' },
+            }),
+          );
+        }
+        bodyEl.appendChild(actions);
+      } else {
+        bodyEl.appendChild(
+          el('p', {
+            className: 'lightbox-desc',
+            text: `The GitHub repository for ${project.title} has not been published yet. It will appear right here once uploaded.`,
           }),
         );
       }
-      if (liveHref) {
-        actions.appendChild(
-          el('a', {
-            className: 'btn-pill btn-pill--ghost',
-            text: 'Live Demo ↗',
-            attrs: { href: liveHref, target: '_blank', rel: 'noopener noreferrer' },
-          }),
-        );
-      }
-      bodyEl.appendChild(actions);
     }
   }
 

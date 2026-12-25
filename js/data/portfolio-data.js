@@ -415,7 +415,7 @@ export const PROJECTS = [
     relatedSkills: ['Python'],
     screenshotPath: null,
     screenshotAlt: 'Dice Rolling Simulator — Python Tkinter two-player board game built in BCA Semester 1',
-    repoUrl: null,
+    repoUrl: 'https://github.com/satyajit-dalua/dice-rolling-simulator',
     liveUrl: null,
     caseStudy: {
       problem:
