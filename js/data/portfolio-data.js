@@ -472,7 +472,7 @@ export const PROJECTS = [
 export const EDUCATION = [
   {
     id: 'bca',
-    period: 'Currently Pursuing',
+    period: '2025 – 2029 · Pursuing',
     title: 'Bachelor of Computer Applications (BCA)',
     subtitle: '3rd Semester · Creative Techno College',
     status: 'Current',
@@ -484,7 +484,7 @@ export const EDUCATION = [
   },
   {
     id: 'hs-12',
-    period: 'Completed',
+    period: '2024 · Completed',
     title: 'Higher Secondary (12th) — Science',
     subtitle: 'Sri Chandrasekhar Higher Secondary School, Bantala',
     status: 'Completed',
@@ -495,7 +495,7 @@ export const EDUCATION = [
   },
   {
     id: 'high-10',
-    period: 'Completed',
+    period: '2022 · Completed',
     title: 'Secondary School (10th)',
     subtitle: 'PTC Nodal High School, Anugola',
     status: 'Completed',
