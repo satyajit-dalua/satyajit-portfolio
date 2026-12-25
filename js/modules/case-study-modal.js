@@ -1,4 +1,4 @@
-import { PROJECTS } from '../data/portfolio-data.js';
+import { PROFILE, PROJECTS } from '../data/portfolio-data.js';
 import { clearNode, el, safeUrl } from '../core/dom.js';
 import { createIcon } from '../core/icons.js';
 import { createDialogController } from '../core/focus-trap.js';
@@ -6,8 +6,7 @@ import { createDialogController } from '../core/focus-trap.js';
 const TABS = [
   { id: 'overview', label: 'Overview' },
   { id: 'architecture', label: 'Architecture' },
-  { id: 'debug', label: 'Debug Notes' },
-  { id: 'code', label: 'Key Code' },
+  { id: 'github', label: 'GitHub Repo' },
 ];
 
 /**
@@ -137,29 +136,57 @@ export function initCaseStudyModal() {
       return;
     }
 
-    if (activeTab === 'debug') {
-      const notes = project.caseStudy.debugNotes || [];
-      bodyEl.appendChild(
-        el(
-          'ul',
-          { className: 'lightbox-list' },
-          notes.map((n) => el('li', {}, [el('strong', { text: `${n.issue} — ` }), n.fix])),
-        ),
-      );
-      return;
-    }
+    if (activeTab === 'github') {
+      const repoHref = safeUrl(project.repoUrl);
+      const liveHref = safeUrl(project.liveUrl);
+      const profileHref = safeUrl(PROFILE.githubUrl);
 
-    // Key Code tab
-    const snippet = project.caseStudy.codeSnippet;
-    if (snippet) {
-      bodyEl.appendChild(
-        el('p', {
-          className: 'zigzag-copy__stack',
-          text: `${snippet.filename} · ${snippet.lang}`,
-          attrs: { style: 'margin-top:0;' },
-        }),
-      );
-      bodyEl.appendChild(el('pre', { className: 'code-box', text: snippet.code }));
+      if (repoHref) {
+        bodyEl.appendChild(
+          el('p', {
+            className: 'lightbox-desc',
+            text: `Explore the full source code, documentation, and commit history for ${project.title} on GitHub.`,
+          }),
+        );
+      } else {
+        bodyEl.appendChild(
+          el('p', {
+            className: 'lightbox-desc',
+            text: `Direct repository link for ${project.title} will be added here soon. In the meantime, browse my public repositories on GitHub.`,
+          }),
+        );
+      }
+
+      const actions = el('div', {
+        attrs: { style: 'margin-top:1.35rem;display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;' },
+      });
+      if (repoHref) {
+        actions.appendChild(
+          el('a', {
+            className: 'btn-pill',
+            text: 'Open GitHub Repo ↗',
+            attrs: { href: repoHref, target: '_blank', rel: 'noopener noreferrer' },
+          }),
+        );
+      } else if (profileHref) {
+        actions.appendChild(
+          el('a', {
+            className: 'btn-pill',
+            text: 'Visit GitHub Profile ↗',
+            attrs: { href: profileHref, target: '_blank', rel: 'noopener noreferrer' },
+          }),
+        );
+      }
+      if (liveHref) {
+        actions.appendChild(
+          el('a', {
+            className: 'btn-pill btn-pill--ghost',
+            text: 'Live Demo ↗',
+            attrs: { href: liveHref, target: '_blank', rel: 'noopener noreferrer' },
+          }),
+        );
+      }
+      bodyEl.appendChild(actions);
     }
   }
 
