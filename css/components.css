@@ -413,13 +413,13 @@
   box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.12);
 }
 [data-theme='light'] .pm-card__top {
-  color: #64748b;
+  color: #334155;
 }
 [data-theme='light'] .pm-card__big {
-  color: #0f172a;
+  color: #020617;
 }
 [data-theme='light'] .pm-card__sub {
-  color: #475569;
+  color: #1e293b;
 }
 [data-theme='light'] .pm-bars span {
   background: rgba(15, 23, 42, 0.1);
