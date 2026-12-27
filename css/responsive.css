@@ -77,13 +77,15 @@
 
   .about-grid.about-grid--compact {
     margin-top: 2rem;
-    grid-template-columns: 16.5rem 1fr;
+    grid-template-columns: 18.5rem 1fr;
     gap: 3.5rem;
-    align-items: start;
+    align-items: stretch;
   }
 
   .about-grid.about-grid--compact .portrait-frame {
-    max-width: 16.5rem;
+    max-width: 18.5rem;
+    height: 100%;
+    aspect-ratio: auto;
   }
 
   .zigzag-row {
