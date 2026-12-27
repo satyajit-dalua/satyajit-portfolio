@@ -30,9 +30,9 @@ export function initConstellationBg() {
   let pointerActive = false;
 
   const isMobile = window.innerWidth < 768;
-  const NODE_COUNT = isMobile ? 42 : 76;
-  const LINK_DIST = isMobile ? 145 : 185;
-  const CURSOR_DIST = 220;
+  const NODE_COUNT = isMobile ? 26 : 48;
+  const LINK_DIST = isMobile ? 115 : 145;
+  const CURSOR_DIST = 180;
 
   const nodes = Array.from({ length: NODE_COUNT }, () => ({
     x: Math.random(),
@@ -128,9 +128,9 @@ export function initConstellationBg() {
         const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
         if (d < LINK_DIST) {
           const depth = (pts[i].z + pts[j].z) * 0.5;
-          const alpha = (1 - d / LINK_DIST) * (light ? 0.36 : 0.56) * Math.max(0.55, depth);
+          const alpha = (1 - d / LINK_DIST) * (light ? 0.14 : 0.22) * Math.max(0.45, depth);
           ctx.strokeStyle = `rgba(${lineRgb}, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = depth > 0.85 ? 1.5 : 1.05;
+          ctx.lineWidth = depth > 0.85 ? 0.95 : 0.65;
           ctx.beginPath();
           ctx.moveTo(pts[i].x, pts[i].y);
           ctx.lineTo(pts[j].x, pts[j].y);
@@ -143,9 +143,9 @@ export function initConstellationBg() {
       if (pointerActive && !isMobile) {
         const dc = Math.hypot(pts[i].x - curX, pts[i].y - curY);
         if (dc < CURSOR_DIST) {
-          const alpha = (1 - dc / CURSOR_DIST) * (light ? 0.58 : 0.8);
+          const alpha = (1 - dc / CURSOR_DIST) * (light ? 0.22 : 0.36);
           ctx.strokeStyle = `rgba(${accentRgb}, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = 1.45;
+          ctx.lineWidth = 0.9;
           ctx.beginPath();
           ctx.moveTo(pts[i].x, pts[i].y);
           ctx.lineTo(curX, curY);
@@ -212,7 +212,7 @@ export function initConstellationBg() {
         ctx.fill();
       }
 
-      ctx.fillStyle = `rgba(${nodeRgb}, ${(light ? 0.28 + pt.z * 0.34 : 0.3 + pt.z * 0.56).toFixed(3)})`;
+      ctx.fillStyle = `rgba(${nodeRgb}, ${(light ? 0.18 + pt.z * 0.22 : 0.2 + pt.z * 0.36).toFixed(3)})`;
       ctx.beginPath();
       ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
       ctx.fill();
