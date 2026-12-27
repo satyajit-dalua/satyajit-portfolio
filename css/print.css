@@ -20,7 +20,8 @@
   }
 
   .no-print,
-  .global-dot-bg {
+  .global-dot-bg,
+  .global-constellation-bg {
     display: none !important;
   }
 

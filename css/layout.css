@@ -180,6 +180,15 @@
   overflow: hidden;
 }
 
+.global-constellation-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
 .global-dot-bg {
   position: fixed;
   inset: 0;
@@ -199,7 +208,16 @@
   mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, #000 42%, transparent 100%);
 }
 
-[data-theme='light'] .global-dot-bg {
+[data-theme='light'] .global-constellation-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.global-dot-bg {
   background-image:
     radial-gradient(ellipse 34% 40% at var(--spot-x) var(--spot-y), rgba(15, 23, 42, 0.08) 0%, transparent 68%),
     radial-gradient(rgba(15, 23, 42, 0.14) 1.15px, transparent 1.15px);

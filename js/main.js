@@ -9,6 +9,7 @@ import { initMotion } from './modules/motion.js';
 import { initHero3D } from './modules/hero-3d.js';
 import { initTheme } from './modules/theme.js';
 import { initCommandPalette } from './modules/command-palette.js';
+import { initConstellationBg } from './modules/constellation-bg.js';
 
 function hydrateContent() {
   const aboutMount = document.getElementById('about-prose-mount');
@@ -522,7 +523,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjects((id) => lightbox.openById(id));
   initContact();
   initMotion();
-  initGlobalDotParallax();
+  initConstellationBg();
   initScrollProgress();
   initMagneticButtons();
   initCardTilt();
