@@ -78,6 +78,10 @@
   transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
 }
 
+.icon-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .icon-btn:hover {
   color: var(--ink-primary);
   border-color: var(--border-subtle);
@@ -125,7 +129,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  filter: brightness(0.95) contrast(1.03) saturate(0.96);
+  filter: brightness(0.91) contrast(1.04) saturate(0.94);
   transition: transform 500ms var(--ease-out), filter 400ms var(--ease-out);
 }
 

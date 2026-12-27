@@ -180,6 +180,16 @@
   overflow: hidden;
 }
 
+@media (min-width: 900px) {
+  .hero {
+    min-height: calc(100svh - 6.75rem);
+  }
+
+  .hero__grid {
+    padding-block: 2rem;
+  }
+}
+
 .global-constellation-bg {
   position: fixed;
   inset: 0;
