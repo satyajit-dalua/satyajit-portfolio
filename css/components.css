@@ -1157,3 +1157,92 @@
   font-size: 0.7rem;
   color: var(--ink-muted);
 }
+
+/* ==========================================================================
+   PREMIUM MICRO-ANIMATIONS — Stagger Entrance, Role Cycle, Magnetic & 3D Tilt
+   ========================================================================== */
+
+@keyframes heroGlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+[data-hero-anim] {
+  animation: heroGlideUp 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero__content [data-hero-anim]:nth-child(1) { animation-delay: 40ms; }
+.hero__content [data-hero-anim]:nth-child(2) { animation-delay: 120ms; }
+.hero__content [data-hero-anim]:nth-child(3) { animation-delay: 200ms; }
+.hero__content [data-hero-anim]:nth-child(4) { animation-delay: 280ms; }
+.hero__media[data-hero-anim] { animation-delay: 220ms; }
+
+/* Cycling eyebrow fade transition */
+.eyebrow-cycle {
+  display: inline-block;
+  transition: opacity 280ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eyebrow-cycle.is-switching {
+  opacity: 0;
+  transform: translate3d(0, -6px, 0);
+}
+
+/* Magnetic primary pill smooth return */
+.btn-pill {
+  will-change: transform;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+/* Interactive 3D tilt + subtle glass glare on project & skill cards */
+.project-media-btn,
+.skill-glass {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out),
+    box-shadow 260ms ease;
+}
+
+.project-media-btn::after,
+.skill-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle 210px at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.14),
+    transparent 68%
+  );
+  transition: opacity 260ms ease;
+}
+
+[data-theme='light'] .project-media-btn::after,
+[data-theme='light'] .skill-glass::after {
+  background: radial-gradient(
+    circle 210px at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.52),
+    transparent 68%
+  );
+}
+
+.project-media-btn.is-tilting::after,
+.skill-glass.is-tilting::after {
+  opacity: 1;
+}

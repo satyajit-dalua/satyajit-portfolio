@@ -444,6 +444,75 @@ function initScrollProgress() {
   update();
 }
 
+function initMagneticButtons() {
+  const buttons = document.querySelectorAll('.btn-pill');
+  buttons.forEach((btn) => {
+    btn.addEventListener('pointermove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+      const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+      btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    }, { passive: true });
+    btn.addEventListener('pointerleave', () => {
+      btn.style.transform = '';
+    });
+  });
+}
+
+function initCardTilt() {
+  const bindTilt = (elNode) => {
+    if (elNode.dataset.tiltBound === '1') return;
+    elNode.dataset.tiltBound = '1';
+    elNode.addEventListener('pointermove', (e) => {
+      const rect = elNode.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / Math.max(1, rect.width);
+      const py = (e.clientY - rect.top) / Math.max(1, rect.height);
+      const ry = (px - 0.5) * 6.5;
+      const rx = (0.5 - py) * 6.5;
+      elNode.style.setProperty('--glare-x', `${(px * 100).toFixed(1)}%`);
+      elNode.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
+      elNode.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate3d(0, -2px, 0)`;
+      elNode.classList.add('is-tilting');
+    }, { passive: true });
+    elNode.addEventListener('pointerleave', () => {
+      elNode.style.transform = '';
+      elNode.classList.remove('is-tilting');
+    });
+  };
+
+  const scan = () => {
+    document.querySelectorAll('.project-media-btn, .skill-glass').forEach(bindTilt);
+  };
+  scan();
+
+  if ('MutationObserver' in window) {
+    const obs = new MutationObserver(scan);
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+}
+
+function initHeroRoleCycle() {
+  const eyebrow = document.querySelector('#home .eyebrow');
+  if (!eyebrow) return;
+  const roles = [
+    'Software Developer',
+    'Python Builder',
+    'Flutter Developer',
+    'ESP32 IoT Creator',
+  ];
+  let idx = 0;
+  eyebrow.classList.add('eyebrow-cycle');
+
+  window.setInterval(() => {
+    eyebrow.classList.add('is-switching');
+    window.setTimeout(() => {
+      idx = (idx + 1) % roles.length;
+      eyebrow.textContent = roles[idx];
+      eyebrow.classList.remove('is-switching');
+    }, 280);
+  }, 3000);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const theme = initTheme();
   hydrateContent();
@@ -455,6 +524,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initMotion();
   initGlobalDotParallax();
   initScrollProgress();
+  initMagneticButtons();
+  initCardTilt();
+  initHeroRoleCycle();
   initCommandPalette((project) => lightbox.openById(project.id), theme.toggleTheme);
 
   if (document.getElementById('hero-canvas-wrap')) {
