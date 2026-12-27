@@ -182,7 +182,7 @@
 
 @media (min-width: 900px) {
   .hero {
-    min-height: calc(100svh - 6.75rem);
+    min-height: calc(100svh - 4.25rem);
   }
 
   .hero__grid {
