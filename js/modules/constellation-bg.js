@@ -30,9 +30,9 @@ export function initConstellationBg() {
   let pointerActive = false;
 
   const isMobile = window.innerWidth < 768;
-  const NODE_COUNT = isMobile ? 38 : 68;
-  const LINK_DIST = isMobile ? 120 : 152;
-  const CURSOR_DIST = 175;
+  const NODE_COUNT = isMobile ? 42 : 76;
+  const LINK_DIST = isMobile ? 145 : 185;
+  const CURSOR_DIST = 220;
 
   const nodes = Array.from({ length: NODE_COUNT }, () => ({
     x: Math.random(),
@@ -90,9 +90,9 @@ export function initConstellationBg() {
     my += (ty - my) * 0.055;
 
     const light = isLight();
-    const lineRgb = light ? '30, 41, 59' : '186, 204, 230';
-    const nodeRgb = light ? '15, 23, 42' : '232, 240, 255';
-    const accentRgb = light ? '51, 65, 85' : '148, 197, 255';
+    const lineRgb = light ? '15, 23, 42' : '203, 213, 225';
+    const nodeRgb = light ? '15, 23, 42' : '241, 245, 249';
+    const accentRgb = light ? '30, 58, 138' : '148, 197, 255';
 
     ctx.clearRect(0, 0, w, h);
 
@@ -128,9 +128,9 @@ export function initConstellationBg() {
         const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
         if (d < LINK_DIST) {
           const depth = (pts[i].z + pts[j].z) * 0.5;
-          const alpha = (1 - d / LINK_DIST) * (light ? 0.18 : 0.3) * depth;
+          const alpha = (1 - d / LINK_DIST) * (light ? 0.36 : 0.56) * Math.max(0.55, depth);
           ctx.strokeStyle = `rgba(${lineRgb}, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = depth > 0.88 ? 1.1 : 0.75;
+          ctx.lineWidth = depth > 0.85 ? 1.5 : 1.05;
           ctx.beginPath();
           ctx.moveTo(pts[i].x, pts[i].y);
           ctx.lineTo(pts[j].x, pts[j].y);
@@ -143,9 +143,9 @@ export function initConstellationBg() {
       if (pointerActive && !isMobile) {
         const dc = Math.hypot(pts[i].x - curX, pts[i].y - curY);
         if (dc < CURSOR_DIST) {
-          const alpha = (1 - dc / CURSOR_DIST) * (light ? 0.32 : 0.52);
+          const alpha = (1 - dc / CURSOR_DIST) * (light ? 0.58 : 0.8);
           ctx.strokeStyle = `rgba(${accentRgb}, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = 1.05;
+          ctx.lineWidth = 1.45;
           ctx.beginPath();
           ctx.moveTo(pts[i].x, pts[i].y);
           ctx.lineTo(curX, curY);
