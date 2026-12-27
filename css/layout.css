@@ -48,15 +48,15 @@
 /* Split Staggered About Heading (inspired by reference) */
 .split-heading {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.2vw, 3.35rem);
+  font-size: clamp(1.85rem, 3.6vw, 2.9rem);
   font-weight: 600;
-  line-height: 1.08;
+  line-height: 1.12;
   letter-spacing: -0.03em;
   color: var(--ink-primary);
 }
 
 .split-heading__line {
-  display: block;
+  display: inline;
 }
 
 .split-heading__line--offset {
