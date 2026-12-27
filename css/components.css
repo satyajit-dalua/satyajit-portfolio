@@ -1443,25 +1443,41 @@
    HOME UPGRADE — Availability Pill, Quick-Stats Strip & Featured Builds
    ========================================================================== */
 
+.hero__meta-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+@media (min-width: 900px) {
+  .hero__meta-stack {
+    align-items: flex-start;
+  }
+}
+
 .avail-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.38rem 0.9rem;
+  width: fit-content;
+  padding: 0.34rem 0.85rem;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(16, 185, 129, 0.34);
-  background: rgba(16, 185, 129, 0.1);
-  color: #6ee7b7;
-  font-size: 0.72rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ink-secondary);
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 [data-theme='light'] .avail-pill {
-  border-color: rgba(5, 150, 105, 0.34);
-  background: rgba(16, 185, 129, 0.12);
-  color: #065f46;
+  border-color: rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.85);
+  color: #1e293b;
 }
 
 .avail-dot {
