@@ -204,7 +204,7 @@ export function initConstellationBg() {
       const r = 1.2 + pt.z * 1.6;
       if (pt.z > 0.78) {
         const halo = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, r * 4.2);
-        halo.addColorStop(0, `rgba(${accentRgb}, ${(light ? 0.16 : 0.24).toFixed(3)})`);
+        halo.addColorStop(0, `rgba(${accentRgb}, ${(light ? 0.08 : 0.2).toFixed(3)})`);
         halo.addColorStop(1, 'transparent');
         ctx.fillStyle = halo;
         ctx.beginPath();
@@ -212,7 +212,7 @@ export function initConstellationBg() {
         ctx.fill();
       }
 
-      ctx.fillStyle = `rgba(${nodeRgb}, ${(light ? 0.18 + pt.z * 0.22 : 0.2 + pt.z * 0.36).toFixed(3)})`;
+      ctx.fillStyle = `rgba(${nodeRgb}, ${(light ? 0.11 + pt.z * 0.14 : 0.2 + pt.z * 0.36).toFixed(3)})`;
       ctx.beginPath();
       ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
       ctx.fill();
