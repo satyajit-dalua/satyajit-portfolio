@@ -1,119 +1,126 @@
-import { PROJECTS } from '../data/portfolio-data.js';
-import { clearNode, el } from '../core/dom.js';
+import { PROJECT_CATEGORIES, PROJECTS } from '../data/portfolio-data.js';
+import { clearNode, el, safeUrl } from '../core/dom.js';
 import { getState, subscribe } from '../core/state.js';
 
-function buildMinimalVisual(project) {
+function buildThumb(project) {
   const subtitleMap = {
-    drishti: 'AI Vision · Voice · ESP32 Stick',
-    ctcshop: 'Storefront · Cart · C++ Backend',
-    skycast: 'Forecast · JSON · C++ Backend',
-    currency: 'Exchange · Swap · C++ Backend',
-    'dice-simulator': 'Tkinter GUI · 2-Player Board · Audio',
+    drishti: 'AI Vision · Voice · ESP32',
+    ctcshop: 'Storefront · Cart · C++',
+    skycast: 'Forecast · JSON · C++',
+    currency: 'Exchange · Swap · C++',
+    'dice-simulator': 'Tkinter · 2-Player · Audio',
   };
 
-  return el('div', { className: `project-media-inner pm-bg--${project.id}` }, [
-    el('div', { className: 'pm-card' }, [
-      el('div', { className: 'pm-card__top' }, [
-        el('span', { text: project.category }),
-        el('span', { text: project.status }),
-      ]),
-      el('div', { className: 'pm-card__big', text: project.title }),
-      el('div', { className: 'pm-card__sub', text: subtitleMap[project.id] || project.tagline }),
-      el('div', { className: 'pm-bars', attrs: { 'aria-hidden': 'true' } }, [
-        el('span'),
-        el('span'),
-        el('span'),
-      ]),
-    ]),
-  ]);
+  return el(
+    'button',
+    {
+      className: `showcase-thumb pm-bg--${project.id}`,
+      attrs: { type: 'button', 'aria-label': `Open ${project.title} case study` },
+      dataset: { openProject: project.id },
+    },
+    [
+      el('span', { className: 'showcase-thumb__title', text: project.title }),
+      el('span', { className: 'showcase-thumb__sub', text: subtitleMap[project.id] || project.category }),
+    ],
+  );
 }
 
 export function initProjects(onOpenById) {
-  const zigzagMount = document.getElementById('projects-zigzag-mount');
-  const gridMount = document.getElementById('projects-concepts-mount');
-  if (!zigzagMount || !gridMount) return;
+  const listMount = document.getElementById('projects-zigzag-mount');
+  const filterMount = document.getElementById('projects-filter-bar');
+  if (!listMount) return;
+
+  let activeCategory = 'All';
+
+  function renderFilters() {
+    if (!filterMount) return;
+    clearNode(filterMount);
+    PROJECT_CATEGORIES.forEach((cat) => {
+      const count = cat === 'All' ? PROJECTS.length : PROJECTS.filter((p) => p.category === cat).length;
+      filterMount.appendChild(
+        el('button', {
+          className: `proj-filter-btn${activeCategory === cat ? ' is-active' : ''}`,
+          text: `${cat} (${count})`,
+          attrs: {
+            type: 'button',
+            role: 'tab',
+            'aria-selected': activeCategory === cat ? 'true' : 'false',
+          },
+          dataset: { category: cat },
+        }),
+      );
+    });
+  }
 
   function render(snapshot) {
     const selectedSkill = snapshot.selectedSkill;
-    clearNode(zigzagMount);
-    clearNode(gridMount);
+    clearNode(listMount);
+    renderFilters();
 
-    const flagship = PROJECTS.slice(0, 2); // Drishti + CTCShop zig-zag showcase
-    const secondary = PROJECTS.slice(2); // SkyCast + Currency Converter 2-col grid
+    const visible =
+      activeCategory === 'All' ? PROJECTS : PROJECTS.filter((p) => p.category === activeCategory);
 
-    flagship.forEach((project, idx) => {
+    visible.forEach((project) => {
+      const realIdx = PROJECTS.findIndex((p) => p.id === project.id);
       const highlighted = selectedSkill && project.relatedSkills.includes(selectedSkill);
       const dimmed = selectedSkill && !highlighted;
-      const cls = ['zigzag-row'];
-      if (idx % 2 === 1) cls.push('zigzag-row--reverse');
+      const cls = ['showcase-card'];
       if (highlighted) cls.push('is-highlighted');
       if (dimmed) cls.push('is-dimmed');
 
-      zigzagMount.appendChild(
+      const repoHref = safeUrl(project.repoUrl);
+      const actions = [
+        el('button', {
+          className: 'btn-pill',
+          text: 'Case Study',
+          attrs: { type: 'button' },
+          dataset: { openProject: project.id },
+        }),
+      ];
+
+      if (repoHref) {
+        actions.push(
+          el('a', {
+            className: 'btn-pill btn-pill--ghost',
+            text: 'GitHub ↗',
+            attrs: { href: repoHref, target: '_blank', rel: 'noopener noreferrer' },
+          }),
+        );
+      }
+
+      listMount.appendChild(
         el('article', { className: cls.join(' '), attrs: { 'data-reveal': true } }, [
-          el('div', { className: 'zigzag-media' }, [
+          buildThumb(project),
+          el('div', { className: 'showcase-body' }, [
+            el('p', {
+              className: 'showcase-cat',
+              text: `${String(realIdx + 1).padStart(2, '0')} · ${project.category} · ${project.status}`,
+            }),
+            el('h2', { className: 'showcase-title', text: project.title }),
+            el('p', { className: 'showcase-desc', text: project.shortDescription }),
             el(
-              'button',
-              {
-                className: 'project-media-btn',
-                attrs: { type: 'button', 'aria-label': `Open ${project.title} case study` },
-                dataset: { openProject: project.id },
-              },
-              [buildMinimalVisual(project)],
+              'ul',
+              { className: 'showcase-pills', attrs: { 'aria-label': `${project.title} technologies` } },
+              project.techStack.slice(0, 5).map((t) => el('li', { className: 'showcase-pill', text: t })),
             ),
           ]),
-          el('div', { className: 'zigzag-copy' }, [
-            el('p', { className: 'zigzag-copy__cat', text: `${String(idx + 1).padStart(2, '0')} · ${project.category}` }),
-            el('h3', { className: 'zigzag-copy__title', text: project.title }),
-            el('p', { className: 'zigzag-copy__desc', text: project.shortDescription }),
-            el('p', { className: 'zigzag-copy__stack', text: project.techStack.join(' · ') }),
-            el('div', { className: 'zigzag-copy__action' }, [
-              el('button', {
-                className: 'link-underline',
-                text: 'Explore case study →',
-                attrs: { type: 'button' },
-                dataset: { openProject: project.id },
-              }),
-            ]),
-          ]),
-        ]),
-      );
-    });
-
-    secondary.forEach((project, idx) => {
-      const highlighted = selectedSkill && project.relatedSkills.includes(selectedSkill);
-      const dimmed = selectedSkill && !highlighted;
-      const cls = ['concept-card'];
-      if (highlighted) cls.push('is-highlighted');
-      if (dimmed) cls.push('is-dimmed');
-
-      gridMount.appendChild(
-        el('article', { className: cls.join(' '), attrs: { 'data-reveal': true } }, [
-          el(
-            'button',
-            {
-              className: 'project-media-btn',
-              attrs: { type: 'button', 'aria-label': `Open ${project.title} case study` },
-              dataset: { openProject: project.id },
-            },
-            [buildMinimalVisual(project)],
-          ),
-          el('div', { className: 'concept-card__meta' }, [
-            el('h3', { className: 'concept-card__title', text: `${String(idx + 3).padStart(2, '0')} · ${project.title}` }),
-            el('span', { className: 'concept-card__stack', text: project.tableStack || project.category }),
-          ]),
+          el('div', { className: 'showcase-actions' }, actions),
         ]),
       );
     });
   }
 
-  const handleOpen = (event) => {
+  filterMount?.addEventListener('click', (event) => {
+    const btn = event.target.closest('[data-category]');
+    if (!btn) return;
+    activeCategory = btn.dataset.category;
+    render(getState());
+  });
+
+  listMount.addEventListener('click', (event) => {
     const btn = event.target.closest('[data-open-project]');
     if (btn) onOpenById(btn.dataset.openProject);
-  };
-
-  zigzagMount.addEventListener('click', handleOpen);
-  gridMount.addEventListener('click', handleOpen);
+  });
 
   render(getState());
   subscribe(render);

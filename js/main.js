@@ -482,7 +482,7 @@ function initCardTilt() {
   };
 
   const scan = () => {
-    document.querySelectorAll('.project-media-btn, .skill-glass').forEach(bindTilt);
+    document.querySelectorAll('.project-media-btn, .showcase-thumb, .skill-glass').forEach(bindTilt);
   };
   scan();
 
