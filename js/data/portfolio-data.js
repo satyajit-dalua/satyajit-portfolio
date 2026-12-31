@@ -12,7 +12,7 @@ export const PROFILE = {
   role: 'Software Developer',
   availability: 'Open to Internships & Junior Developer Roles',
   aboutParagraphs: [
-    'I am a developer currently pursuing my BCA (3rd Semester) at Creative Techno College. My focus spans Python development, cross-platform Flutter apps, and practical web systems backed by relational databases.',
+    'I am a developer currently pursuing my BCA (2nd Year) at Creative Techno College. My focus spans Python development, cross-platform Flutter apps, and practical web systems backed by relational databases.',
     'My flagship build is Drishti—a unified App + IoT assistive project for visually impaired users that pairs the Drishti mobile application (AI object detection and voice accessibility) with the Smart Navigation Stick (ESP32-based obstacle-sensing hardware).',
     'Alongside assistive tech, I build grounded software tools such as an online shopping cart system, a weather forecasting application, and a currency converter—prioritizing clean logic, readable interfaces, and solid fundamentals.',
   ],
@@ -56,7 +56,7 @@ export const PROFILE = {
 };
 
 export const HIGHLIGHTS = [
-  { value: 'BCA · 3rd Sem', label: 'Current Degree Track' },
+  { value: 'BCA · 2nd Year', label: 'Current Degree Track' },
   { value: '5 Projects', label: 'IoT · Python · Web' },
   { value: '9 Skills', label: 'Core Technical Stack' },
 ];
@@ -481,7 +481,7 @@ export const EDUCATION = [
     id: 'bca',
     period: '2025 – 2029 · Pursuing',
     title: 'Bachelor of Computer Applications (BCA)',
-    subtitle: '3rd Semester · Creative Techno College',
+    subtitle: '2nd Year · Creative Techno College',
     status: 'Current',
     tone: 'cyan',
     highlights: [

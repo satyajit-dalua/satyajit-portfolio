@@ -61,10 +61,10 @@ Push to GitHub (steps above) → import repo on [vercel.com](https://vercel.com)
 ## 4. Ready-to-Paste Profile Copy
 
 **LinkedIn Headline:**
-> Software Developer | BCA 3rd Sem | Building Assistive Tech (Drishti & ESP32)
+> Software Developer | BCA 2nd Year | Building Assistive Tech (Drishti & ESP32)
 
 **GitHub Bio:**
-> Software Developer · BCA 3rd Sem · Building Drishti, Smart Navigation Stick (ESP32), & full-stack web apps.
+> Software Developer · BCA 2nd Year · Building Drishti, Smart Navigation Stick (ESP32), & full-stack web apps.
 
 **Resume Header Line:**
 > Satyajit Dalua · Software Developer · `<your-live-portfolio-url>` · `<github-url>` · `<linkedin-url>`

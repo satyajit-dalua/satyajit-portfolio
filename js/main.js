@@ -109,7 +109,7 @@ function hydrateContent() {
       ];
 
       const cvEducation = [
-        { title: 'Bachelor of Computer Applications (BCA) — 3rd Semester (Pursuing)', school: 'Creative Techno College', year: '2025 – 2029' },
+        { title: 'Bachelor of Computer Applications (BCA) — 2nd Year (Pursuing)', school: 'Creative Techno College', year: '2025 – 2029' },
         { title: 'Higher Secondary (12th), Science', school: 'Sri Chandrasekhar Higher Secondary School, Bantala', year: '2024' },
         { title: 'Secondary School (10th)', school: 'PTC Nodal High School, Anugola', year: '2022' },
       ];
@@ -146,7 +146,7 @@ function hydrateContent() {
             el('h3', { className: 'cv-heading', text: 'PROFESSIONAL SUMMARY' }),
             el('p', {
               className: 'cv-summary',
-              text: 'BCA 3rd-semester student at Creative Techno College focused on Python, Flutter, and Web + C++ software development. Creator of Drishti, a unified App + IoT assistive system. Seeking a Software Developer, Python, or Flutter internship.',
+              text: 'BCA 2nd-year student at Creative Techno College focused on Python, Flutter, and Web + C++ software development. Creator of Drishti, a unified App + IoT assistive system. Seeking a Software Developer, Python, or Flutter internship.',
             }),
           ]),
 
