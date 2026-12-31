@@ -125,7 +125,7 @@ function hydrateContent() {
         el('article', { className: 'resume-sheet cv-doc' }, [
           el('header', { className: 'cv-header' }, [
             el('h2', { className: 'cv-name', text: PROFILE.name.toUpperCase() }),
-            el('p', { className: 'cv-roles', text: 'Software Developer  |  Python Developer  |  Flutter Developer' }),
+            el('p', { className: 'cv-roles', text: 'Software Developer' }),
             el('p', { className: 'cv-contact' }, [
               PROFILE.location,
               '  |  ',
@@ -494,24 +494,9 @@ function initCardTilt() {
 
 function initHeroRoleCycle() {
   const eyebrow = document.querySelector('#home .eyebrow');
-  if (!eyebrow) return;
-  const roles = [
-    'Software Developer',
-    'Python Builder',
-    'Flutter Developer',
-    'ESP32 IoT Creator',
-  ];
-  let idx = 0;
-  eyebrow.classList.add('eyebrow-cycle');
-
-  window.setInterval(() => {
-    eyebrow.classList.add('is-switching');
-    window.setTimeout(() => {
-      idx = (idx + 1) % roles.length;
-      eyebrow.textContent = roles[idx];
-      eyebrow.classList.remove('is-switching');
-    }, 280);
-  }, 3000);
+  if (eyebrow) {
+    eyebrow.textContent = 'Software Developer';
+  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {

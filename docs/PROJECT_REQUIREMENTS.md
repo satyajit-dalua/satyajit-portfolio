@@ -16,7 +16,7 @@ This document defines the requirements, objectives, target audience, constraints
 | Attribute | Verified Value |
 | :--- | :--- |
 | **Full Name** | Satyajit Dalua |
-| **Professional Identity** | Python & Flutter Developer |
+| **Professional Identity** | Software Developer |
 | **Education** | BCA 3rd Semester (in progress); PGDCA (completed) |
 | **Programming Languages** | Python, C, C++ |
 | **Python Libraries** | NumPy, Pandas |
@@ -48,7 +48,7 @@ Implementation must leave explicit configuration slots (never fake placeholders 
 
 | ID | Objective | Measurable Success Indicator |
 | :--- | :--- | :--- |
-| **OBJ-01** | Communicate professional identity clearly in under 5 seconds | First viewport displays name, role (`Python & Flutter Developer`), education summary, and primary CTAs (`View Projects`, `Resume`). |
+| **OBJ-01** | Communicate professional identity clearly in under 5 seconds | First viewport displays name, role (`Software Developer`), education summary, and primary CTAs (`View Projects`, `Resume`). |
 | **OBJ-02** | Differentiate from generic student portfolios | Highlight the **Assistive Technology** narrative connecting **Drishti** and **Smart Navigation Stick** as flagship projects. |
 | **OBJ-03** | Demonstrate real engineering breadth without fluff | Present all 12 listed skills grouped by domain and mapped directly to projects—no arbitrary percentage bars. |
 | **OBJ-04** | Enable frictionless recruiter evaluation | Working Resume PDF view/download, interactive project detail views, and one-click contact paths. |

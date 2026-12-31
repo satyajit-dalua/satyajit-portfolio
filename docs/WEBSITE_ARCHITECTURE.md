@@ -42,7 +42,7 @@ flowchart TD
 | # | Section / Anchor | Purpose | Core Content | Primary Action |
 | :-: | :--- | :--- | :--- | :--- |
 | **00** | **Header** | Constant orientation & resume access | Wordmark (`SD` / `Satyajit.`), 5 concise links (`About`, `Skills`, `Projects`, `Education`, `Contact`), `Resume` button | Jump to section or open Resume PDF modal |
-| **01** | **Hero (`#home`)** | Immediate identity & value proposition | Availability label, `<h1>` name + `Python & Flutter Developer`, 2-line mission summary, dual CTAs, focused right-side developer overview card | `View Projects` or `View Resume` |
+| **01** | **Hero (`#home`)** | Immediate identity & value proposition | Availability label, `<h1>` name + `Software Developer`, 2-line mission summary, dual CTAs, focused right-side developer overview card | `View Projects` or `View Resume` |
 | **02** | **Highlights Strip** | Rapid recruiter scan bar | 4 factual milestones (`BCA 3rd Sem`, `PGDCA Completed`, `5 Projects`, `Python · Flutter`) | Passive scan reinforcement |
 | **03** | **About (`#about`)** | Humanize developer & explain direction | Concise narrative connecting core fundamentals, cross-platform building, and assistive-technology impact | Understand engineering philosophy |
 | **04** | **Skills (`#skills`)** | Evidence-backed capability map | 5 domain cards grouping all 12 skills with project count badges and interactive cross-linking | Click skill to highlight related projects |
