@@ -146,7 +146,7 @@ function hydrateContent() {
             el('h3', { className: 'cv-heading', text: 'PROFESSIONAL SUMMARY' }),
             el('p', {
               className: 'cv-summary',
-              text: 'BCA 2nd-year student at Creative Techno College focused on Python, Flutter, and Web + C++ software development. Creator of Drishti, a unified App + IoT assistive system. Seeking a Software Developer, Python, or Flutter internship.',
+              text: 'BCA 2nd-year student at Creative Techno College focused on Python, Flutter, and Web + C++ software development. Creator of Drishti, a unified App + IoT assistive system. Seeking a Software Developer internship.',
             }),
           ]),
 
